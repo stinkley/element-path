@@ -192,17 +192,17 @@
         <div id="win-clues-list" class="space-y-2"></div>
       </div>
 
-      <!-- Shareable Preview Box -->
-      <pre id="share-preview" class="bg-white border border-rule rounded-xl p-3 text-left font-mono text-xs leading-relaxed overflow-x-auto mb-4 text-ink"></pre>
+      <!-- Knowledge Clue Learning Moment Reveal (Shown on Win & Out of Guesses) -->
+      <div id="win-clues-reveal" class="hidden bg-white border border-rule rounded-xl p-3 text-left mb-4">
+        <div class="text-[10px] uppercase font-bold tracking-wider text-inkMuted mb-2">Knowledge Clue Answers</div>
+        <div id="win-clues-list" class="space-y-2"></div>
+      </div>
 
       <div class="flex gap-2">
-        <button onclick="copyShareText()" id="btn-copy-share" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
-          Copy Result Card
-        </button>
-        <button id="btn-next-puzzle" onclick="nextPuzzle()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm transition-colors">
+        <button id="btn-next-puzzle" onclick="nextPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm transition-colors">
           Next →
         </button>
-        <button onclick="toggleModal('win-modal', false)" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-white font-bold text-sm hover:bg-paperDark transition-colors">
+        <button onclick="toggleModal('win-modal', false)" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-white font-bold text-sm hover:bg-paperDark transition-colors">
           Close
         </button>
       </div>
@@ -390,40 +390,40 @@
           transition: 5
         },
         elementClues: [
-          { symbol: 'F', hint: 'Most electronegative halogen, used in toothpaste' },
-          { symbol: 'Cu', hint: 'Reddish conductive metal used in electrical wiring' }
+          { symbol: 'O', hint: 'Life-sustaining gas making up ~21% of Earth’s atmosphere' },
+          { symbol: 'Ag', hint: 'Precious metal with the highest electrical conductivity of all elements' }
         ],
         cells: [
           [
             { sym: 'H', name: 'Hydrogen', z: 1, cat: 'nonmetal' },
-            { sym: 'He', name: 'Helium', z: 2, cat: 'noble' },
             { sym: 'B', name: 'Boron', z: 5, cat: 'metalloid' },
             { sym: 'N', name: 'Nitrogen', z: 7, cat: 'nonmetal' },
-            { sym: 'Ne', name: 'Neon', z: 10, cat: 'noble' }
+            { sym: 'Ne', name: 'Neon', z: 10, cat: 'noble' },
+            { sym: 'Ar', name: 'Argon', z: 18, cat: 'noble' }
           ],
           [
             { sym: 'Li', name: 'Lithium', z: 3, cat: 'alkali' },
             { sym: 'C', name: 'Carbon', z: 6, cat: 'nonmetal' },
             { sym: 'O', name: 'Oxygen', z: 8, cat: 'nonmetal' },
             { sym: 'F', name: 'Fluorine', z: 9, cat: 'halogen' },
-            { sym: 'Ar', name: 'Argon', z: 18, cat: 'noble' }
+            { sym: 'Na', name: 'Sodium', z: 11, cat: 'alkali' }
           ],
           [
-            { sym: 'Na', name: 'Sodium', z: 11, cat: 'alkali' },
+            { sym: 'He', name: 'Helium', z: 2, cat: 'noble' },
             { sym: 'Si', name: 'Silicon', z: 14, cat: 'metalloid' },
             { sym: 'S', name: 'Sulfur', z: 16, cat: 'nonmetal' },
             { sym: 'P', name: 'Phosphorus', z: 15, cat: 'nonmetal' },
-            { sym: 'Br', name: 'Bromine', z: 35, cat: 'halogen' }
+            { sym: 'K', name: 'Potassium', z: 19, cat: 'alkali' }
           ],
           [
-            { sym: 'K', name: 'Potassium', z: 19, cat: 'alkali' },
+            { sym: 'Kr', name: 'Krypton', z: 36, cat: 'noble' },
             { sym: 'Cu', name: 'Copper', z: 29, cat: 'transition' },
             { sym: 'Ti', name: 'Titanium', z: 22, cat: 'transition' },
             { sym: 'Cl', name: 'Chlorine', z: 17, cat: 'halogen' },
-            { sym: 'Kr', name: 'Krypton', z: 36, cat: 'noble' }
+            { sym: 'Br', name: 'Bromine', z: 35, cat: 'halogen' }
           ],
           [
-            { sym: 'Rb', name: 'Rubidium', z: 37, cat: 'alkali' },
+            { sym: 'Xe', name: 'Xenon', z: 54, cat: 'noble' },
             { sym: 'As', name: 'Arsenic', z: 33, cat: 'metalloid' },
             { sym: 'Zr', name: 'Zirconium', z: 40, cat: 'transition' },
             { sym: 'Pd', name: 'Palladium', z: 46, cat: 'transition' },
@@ -432,9 +432,6 @@
         ]
       }
     ];
-
-    // Update Daily #144 totalLines to match its verified 8-line path
-    PUZZLES[1].totalLines = 8;
 
     /**
      * Application State
@@ -982,7 +979,7 @@
     }
 
     /**
-     * End-of-Puzzle Modal (Victory or Out of Guesses) & Newspaper Share Card
+     * End-of-Puzzle Modal (Victory or Out of Guesses)
      */
     function openEndModal(won) {
       const puzzle = PUZZLES[currentPuzzleIndex];
@@ -1006,11 +1003,11 @@
       document.getElementById('win-lines').textContent = `${drawnLines} / ${requiredLines}`;
       document.getElementById('win-checks').textContent = `${checkCount} / ${MAX_GUESSES}`;
 
-      // Populate Knowledge Clues Learning Moment on Win
+      // Populate Knowledge Clues Answers on Both Win & Out of Guesses
       const revealBox = document.getElementById('win-clues-reveal');
       const revealList = document.getElementById('win-clues-list');
       if (revealBox && revealList) {
-        if (won && puzzle.elementClues && puzzle.elementClues.length > 0) {
+        if (puzzle.elementClues && puzzle.elementClues.length > 0) {
           revealList.innerHTML = '';
           puzzle.elementClues.forEach((clue) => {
             let matchedCell = null;
@@ -1025,13 +1022,13 @@
             }
             const catMeta = matchedCell ? CATEGORIES[matchedCell.cat] : null;
             const row = document.createElement('div');
-            row.className = 'flex items-center justify-between gap-2.5 p-2 rounded-lg bg-paper border border-rule/80 text-xs';
+            row.className = 'flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-paper/60 border border-rule text-xs';
             row.innerHTML = `
-              <span class="text-ink leading-snug">“${clue.hint}”</span>
-              <div class="shrink-0 flex items-center gap-1.5 px-2 py-1 rounded-md bg-white border border-ink font-mono font-bold text-ink">
+              <span class="text-ink font-medium leading-snug">“${clue.hint}”</span>
+              <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-ink font-mono text-[11px] font-bold text-ink">
                 ${catMeta ? `<span class="w-2.5 h-2.5 rounded-xs ${catMeta.dot}"></span>` : ''}
                 <span>${matchedCell ? `${matchedCell.sym} · ${matchedCell.name} (${matchedCell.z})` : clue.symbol}</span>
-              </div>
+              </span>
             `;
             revealList.appendChild(row);
           });
@@ -1041,52 +1038,17 @@
         }
       }
 
-      const visitedSet = new Set(path.map(([r, c]) => `${r},${c}`));
-      let gridEmoji = '';
-      for (let r = 0; r < 5; r++) {
-        let rowStr = '';
-        for (let c = 0; c < 5; c++) {
-          if (r === puzzle.start[0] && c === puzzle.start[1]) {
-            rowStr += '🟢';
-          } else if (r === puzzle.end[0] && c === puzzle.end[1]) {
-            rowStr += '🏁';
-          } else if (visitedSet.has(`${r},${c}`)) {
-            rowStr += CATEGORIES[puzzle.cells[r][c].cat].emoji;
-          } else {
-            rowStr += '⬜';
-          }
-        }
-        gridEmoji += rowStr + '\n';
-      }
-
-      const resultHeader = won ? `${checkCount}/${MAX_GUESSES} guesses` : `X/${MAX_GUESSES} guesses`;
-      const shareText = `Element Path — ${puzzle.badge}\n📏 ${drawnLines}/${requiredLines} lines | 🎯 ${resultHeader}\n\n${gridEmoji.trim()}`;
-      document.getElementById('share-preview').textContent = shareText;
-      document.getElementById('btn-copy-share').textContent = 'Copy Result Card';
-
       toggleModal('win-modal', true);
-    }
-
-    function copyShareText() {
-      const text = document.getElementById('share-preview').textContent;
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        document.getElementById('btn-copy-share').textContent = '✓ Copied to Clipboard!';
-      } catch (err) {
-        document.getElementById('btn-copy-share').textContent = 'Select & Copy Above';
-      }
-      document.body.removeChild(textarea);
     }
 
     function toggleModal(id, show) {
       const el = document.getElementById(id);
       if (el) el.classList.toggle('hidden', !show);
+
+      // Lock background scrolling whenever any modal is visible
+      const rulesOpen = !document.getElementById('rules-modal')?.classList.contains('hidden');
+      const winOpen = !document.getElementById('win-modal')?.classList.contains('hidden');
+      document.body.classList.toggle('overflow-hidden', rulesOpen || winOpen);
     }
 
     // Keyboard Shortcuts
@@ -1105,7 +1067,6 @@
     window.resetBoard = resetBoard;
     window.verifySolution = verifySolution;
     window.toggleModal = toggleModal;
-    window.copyShareText = copyShareText;
     window.toggleCategoryHighlight = toggleCategoryHighlight;
 
     // Boot initial puzzle
