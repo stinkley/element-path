@@ -723,7 +723,7 @@
     </header>
 
     <!-- Scrollable Middle Workspace: Tribonds -->
-    <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+    <main id="game-view-tribonds-main" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
       <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 pt-3.5 sm:pt-7 pb-6 space-y-4">
         <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
           <div class="hidden sm:flex border-b border-rule pb-2.5 mb-3 flex-wrap items-center justify-between gap-2">
@@ -2212,7 +2212,7 @@
       const subLbl = document.getElementById('btn-order-submit-label');
       if (subBtn && subLbl) {
         if (orderSolved) {
-          subLbl.textContent = 'View Chronology ✓';
+          subLbl.textContent = 'View Answers';
           subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else if (orderFailedOut) {
           subLbl.textContent = 'Out of Guesses — View Answers';
@@ -3187,7 +3187,26 @@
           subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
+
+      requestAnimationFrame(updateTribondsOverflow);
     }
+
+    function updateTribondsOverflow() {
+      const triView = document.getElementById('view-game-tribonds');
+      const mainEl = document.getElementById('game-view-tribonds-main');
+      if (!triView || !mainEl || triView.classList.contains('hidden')) return;
+
+      // Only enable scrolling when content exceeds available vertical space
+      const needsScroll = mainEl.scrollHeight > mainEl.clientHeight + 1;
+      mainEl.classList.toggle('overflow-y-auto', needsScroll);
+      mainEl.classList.toggle('overscroll-contain', needsScroll);
+      mainEl.classList.toggle('overflow-y-hidden', !needsScroll);
+      if (!needsScroll) {
+        mainEl.scrollTop = 0;
+      }
+    }
+
+    window.addEventListener('resize', updateTribondsOverflow);
 
     function openTriEndModal(won) {
       const p = TRIBOND_PUZZLES[triPuzzleIdx];
