@@ -2989,6 +2989,7 @@
       if (badgeEl) badgeEl.textContent = `${solvedCount} / 4 Solved`;
 
       p.rows.forEach((row, rIdx) => {
+        const isLastRow = rIdx === p.rows.length - 1;
         const isSolvedRow = triSolvedRows[rIdx];
         const isRevealedFail = triFailedOut && !isSolvedRow;
         const isWrongRow = triWrongRows[rIdx] && !isSolvedRow && !isRevealedFail;
@@ -3002,8 +3003,9 @@
           cardClass = 'border-red-500 ring-2 ring-red-500/30 bg-red-50/60';
         }
 
+        const mobileBorderClass = isLastRow ? 'border-b-0' : 'border-b';
         const card = document.createElement('div');
-        card.className = `py-3 px-0.5 sm:p-3.5 rounded-none sm:rounded-xl border-b sm:border-2 ${cardClass} transition-colors space-y-2.5`;
+        card.className = `py-3 px-0.5 sm:p-3.5 rounded-none sm:rounded-xl ${mobileBorderClass} sm:border-2 ${cardClass} transition-colors space-y-2.5`;
 
         const itemsHtml = row.items
           .map(
