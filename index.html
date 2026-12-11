@@ -40,6 +40,7 @@
   <style>
     html, body {
       background-color: #F0EBE1;
+      -webkit-tap-highlight-color: transparent;
     }
     /* Prevent sticky mobile tap-hover states on reorder arrows */
     @media (hover: hover) and (pointer: fine) {
@@ -52,7 +53,7 @@
 <body class="bg-paper text-ink h-[100dvh] flex flex-col overflow-hidden antialiased selection:bg-amber-200">
 
   <!-- Pinned Top Navigation Bar (Opaque with Safe-Area Top Inset) -->
-  <nav class="shrink-0 z-40 bg-paperDark border-b border-rule pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
+  <nav class="shrink-0 z-40 bg-white sm:bg-paperDark border-b border-rule pt-[calc(1.5rem+env(safe-area-inset-top))] sm:pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
       <!-- Mobile Dropdown Picker (<640px) -->
       <div class="relative flex-1 sm:hidden">
@@ -62,7 +63,7 @@
           onclick="toggleMobileGameMenu()"
           aria-expanded="false"
           aria-haspopup="listbox"
-          class="w-full px-3.5 py-2 rounded-xl border-2 border-ink bg-white text-ink text-sm font-bold flex items-center justify-between gap-2.5 transition-colors"
+          class="w-full px-3 py-2 rounded-xl border-2 border-ink bg-white active:bg-paper text-ink text-sm font-bold flex items-center justify-between gap-2.5 shadow-2xs transition-colors"
         >
           <span class="flex items-center gap-2.5 min-w-0">
             <span id="mobile-game-picker-icon" class="w-7 h-7 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
@@ -141,7 +142,7 @@
         id="pwa-install-btn"
         type="button"
         onclick="triggerPwaInstall()"
-        class="hidden shrink-0 px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg border-2 border-ink bg-amber-300 hover:bg-amber-400 text-ink text-xs font-bold transition-colors"
+        class="hidden shrink-0 px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg border-2 border-ink bg-amber-300 hover:bg-amber-400 active:bg-amber-400 text-ink text-xs font-bold transition-colors"
       >
         Install App
       </button>
@@ -149,9 +150,9 @@
   </nav>
 
   <!-- Floating Bottom iOS Safari Add-to-Home-Screen Banner (Closer to Share Button) -->
-  <div id="ios-install-banner" class="hidden fixed inset-x-3 bottom-6 z-50 pointer-events-none">
+  <div id="ios-install-banner" class="hidden fixed inset-x-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-50 pointer-events-none">
     <div class="max-w-md mx-auto pointer-events-auto bg-paper border-2 border-ink rounded-2xl shadow-card px-3.5 py-2.5 text-xs text-ink flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2 min-w-0">
+      <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-7 h-7 rounded-lg bg-amber-300 border border-ink text-ink flex items-center justify-center shrink-0" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 16V4M12 4L8 8M12 4L16 8M4 14V18C4 19.1046 4.89543 20 6 20H18C19.1046 20 20 19.1046 20 18V14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -159,7 +160,7 @@
         </span>
         <span class="leading-snug">Install <strong>Daily Puzzles</strong>: tap <strong>Share</strong> below, then <strong>Add to Home Screen</strong>.</span>
       </div>
-      <button type="button" onclick="dismissIosBanner()" class="w-7 h-7 rounded-lg border border-ink font-bold bg-paperDark hover:bg-white shrink-0 flex items-center justify-center" aria-label="Dismiss install tip">✕</button>
+      <button type="button" onclick="dismissIosBanner()" class="w-8 h-8 rounded-lg border border-ink font-bold bg-paperDark active:bg-white shrink-0 flex items-center justify-center" aria-label="Dismiss install tip">✕</button>
     </div>
   </div>
 
@@ -168,9 +169,9 @@
   <!-- ========================================================= -->
   <div id="view-game-element" class="flex-1 min-h-0 flex flex-col">
 
-    <!-- Pinned Sub-Header -->
-    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
-      <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+    <!-- Pinned Sub-Header (Desktop only on mobile) -->
+    <header class="hidden sm:block shrink-0 border-b-2 border-ink bg-paper z-30">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -188,11 +189,11 @@
         <!-- Puzzle Switcher & How to Play -->
         <div id="ep-puzzle-switcher" class="w-full sm:w-auto flex items-center justify-between sm:justify-end sm:gap-3">
           <div class="flex rounded-lg border border-ink overflow-hidden bg-white text-xs font-semibold">
-            <button id="btn-puzzle-0" onclick="loadPuzzle(0)" class="px-2.5 py-1.5 bg-ink text-paper transition-colors">#1</button>
-            <button id="btn-puzzle-1" onclick="loadPuzzle(1)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
-            <button id="btn-puzzle-2" onclick="loadPuzzle(2)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
+            <button id="btn-puzzle-0" onclick="loadPuzzle(0)" class="px-3 py-1.5 bg-ink text-paper transition-colors">#1</button>
+            <button id="btn-puzzle-1" onclick="loadPuzzle(1)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
+            <button id="btn-puzzle-2" onclick="loadPuzzle(2)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
           </div>
-          <button onclick="toggleModal('rules-modal', true)" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark text-xs font-semibold transition-colors">
+          <button onclick="toggleModal('rules-modal', true)" class="shrink-0 px-3 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark active:bg-paperDark text-xs font-semibold transition-colors">
             How to Play
           </button>
         </div>
@@ -201,30 +202,30 @@
 
     <!-- Scrollable Middle Workspace: Element Path -->
     <main id="game-view-element-path" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-      <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-3.5 sm:pt-7 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
 
         <!-- Left Column: Clues & Quotas -->
         <section class="lg:col-span-5 space-y-4">
-          <!-- Quota Card -->
-          <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card">
-            <div class="border-b border-rule pb-2.5 mb-3 flex items-center justify-between gap-2">
-              <div>
-                <h2 class="font-serif text-lg font-bold leading-tight">Clues</h2>
-                <p class="text-xs text-inkMuted">Tap any category clue to highlight it on the grid.</p>
+          <!-- Quota Section -->
+          <div class="bg-transparent border-0 p-0 shadow-none">
+            <div class="sm:border-b sm:border-rule pb-2 mb-3 sm:mb-2.5 flex items-center justify-between gap-2">
+              <div class="hidden sm:block">
+                <h2 class="font-serif text-base sm:text-lg font-bold leading-tight">Clues</h2>
+                <p class="text-[11px] sm:text-xs text-inkMuted">Tap any category clue to highlight it on the grid.</p>
               </div>
-              <span id="line-budget-badge" class="shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">5 Lines Total</span>
+              <span id="line-budget-badge" class="hidden sm:inline-block shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">5 Lines Total</span>
             </div>
 
             <!-- Category Clues (1 Avoid + 2 Include Counts — Tappable to Highlight) -->
-            <div id="quota-list" class="space-y-2"></div>
+            <div id="quota-list" class="space-y-1.5 sm:space-y-2"></div>
 
             <!-- Element Riddles / Required Waypoint Clues (2 Knowledge Clues) -->
-            <div id="element-clues-box" class="hidden mt-3 pt-3 border-t border-dashed border-rule">
+            <div id="element-clues-box" class="hidden mt-2.5 sm:pt-2.5 sm:border-t sm:border-dashed sm:border-rule">
               <div id="element-clues-list" class="space-y-1.5"></div>
             </div>
 
             <!-- Non-Clue Check Error Notice (Bottom of Clue Box) -->
-            <div id="clue-error-notice" class="hidden mt-3 pt-2.5 border-t border-rose-200">
+            <div id="clue-error-notice" class="hidden mt-2.5 pt-2 border-t border-rose-200">
               <div id="clue-error-text" class="px-3 py-2 rounded-xl border border-rose-500 bg-rose-50 text-xs font-medium text-rose-950 leading-snug"></div>
             </div>
           </div>
@@ -242,11 +243,11 @@
       </div>
     </main>
 
-    <!-- Pinned Bottom Dock: Guesses Left + Clear & Submit -->
+    <!-- Pinned Bottom Dock: Guesses Left + Rules, Clear & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
-        <div class="max-w-[400px] mx-auto space-y-2">
-          <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+        <div class="max-w-[400px] sm:max-w-none mx-auto space-y-2">
+          <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
             <div class="flex items-center gap-2 font-semibold text-ink">
               <span>Guesses Left:</span>
               <span id="guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold">● ● ●</span>
@@ -256,12 +257,16 @@
             </div>
           </div>
 
-          <div id="ep-action-toolbar" class="grid grid-cols-2 gap-3">
-            <button id="btn-clear" onclick="resetBoard()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark font-semibold text-xs sm:text-sm flex items-center justify-center transition-all">
+          <div id="ep-action-toolbar" class="grid grid-cols-3 sm:grid-cols-2 gap-2.5 sm:gap-3">
+            <button type="button" onclick="toggleModal('rules-modal', true)" class="sm:hidden py-2.5 px-3 rounded-xl border-2 border-ink bg-ink hover:bg-slate-800 active:bg-slate-800 text-paper font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+              <span>Rules</span>
+            </button>
+
+            <button id="btn-clear" onclick="resetBoard()" class="py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark font-bold text-sm flex items-center justify-center shadow-tile transition-all">
               <span>Clear</span>
             </button>
 
-            <button id="btn-check" onclick="verifySolution()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all">
+            <button id="btn-check" onclick="verifySolution()" class="py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
               <span id="btn-check-label">Submit</span>
             </button>
           </div>
@@ -271,30 +276,32 @@
 
     <!-- How to Play Modal -->
     <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-card">
-        <div class="flex items-center justify-between border-b border-rule pb-3 mb-4">
-          <h3 class="font-serif text-xl font-bold">How to Play Element Path</h3>
-          <button onclick="toggleModal('rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card">
+        <div class="flex items-center justify-between border-b border-rule px-5 pt-5 pb-3 shrink-0">
+          <h3 class="font-serif text-lg sm:text-xl font-bold">How to Play Element Path</h3>
+          <button onclick="toggleModal('rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark active:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
         </div>
-        <div class="space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
           <p><strong>1. Connect Start to Finish:</strong> Draw a single continuous path between the two dark inverted tiles using orthogonal steps (<strong>Up, Down, Left, Right</strong> — no diagonals). Your path can loop up or left as long as it never crosses itself.</p>
           <p><strong>2. Ongoing Step Rule:</strong> Every step along your path must move to a strictly <strong>higher Atomic Number (Z)</strong> than the previous element.</p>
           <p><strong>3. Hit the Exact Line Total:</strong> A continuous straight horizontal or vertical run counts as <strong>1 line</strong>—every 90° turn starts a new line. Match the exact line total shown above the clues.</p>
           <p><strong>4. Solve in 3 Guesses (No Time Limit):</strong> Each puzzle gives <strong>1 category to avoid</strong>, <strong>2 category counts to include</strong>, and <strong>2 knowledge clues</strong> that must lie along your path. Take your time—you get <strong>3 guesses</strong> per puzzle when pressing <strong>Submit</strong>.</p>
         </div>
-        <button onclick="toggleModal('rules-modal', false)" class="mt-5 w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
-          Got It — Back to Puzzle
-        </button>
+        <div class="px-5 pb-5 pt-3 border-t border-rule bg-paper shrink-0">
+          <button onclick="toggleModal('rules-modal', false)" class="w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
+            Got It — Back to Puzzle
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- End-of-Puzzle Modal (Victory or Out of Guesses) -->
     <div id="win-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card text-center">
         <!-- Pinned Header -->
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="win-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
@@ -302,7 +309,7 @@
               <path d="M6 12L10 16L18 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3 id="win-title" class="font-serif text-2xl font-bold">Deduction Complete!</h3>
+          <h3 id="win-title" class="font-serif text-xl sm:text-2xl font-bold">Deduction Complete!</h3>
           <p id="win-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">You solved Issue #1 with exact quota precision.</p>
         </div>
 
@@ -328,7 +335,7 @@
         </div>
 
         <!-- Pinned Bottom Buttons -->
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-4 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-next-puzzle" onclick="nextPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -349,9 +356,9 @@
   <!-- ========================================================= -->
   <div id="view-game-order" class="hidden flex-1 min-h-0 flex flex-col">
 
-    <!-- Pinned Sub-Header -->
-    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
-      <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+    <!-- Pinned Sub-Header (Desktop only on mobile) -->
+    <header class="hidden sm:block shrink-0 border-b-2 border-ink bg-paper z-30">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -369,11 +376,11 @@
         <!-- Puzzle Switcher & How to Play -->
         <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end sm:gap-3">
           <div class="flex rounded-lg border border-ink overflow-hidden bg-white text-xs font-semibold">
-            <button id="btn-order-0" onclick="loadOrderPuzzle(0)" class="px-2.5 py-1.5 bg-ink text-paper transition-colors">#1</button>
-            <button id="btn-order-1" onclick="loadOrderPuzzle(1)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
-            <button id="btn-order-2" onclick="loadOrderPuzzle(2)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
+            <button id="btn-order-0" onclick="loadOrderPuzzle(0)" class="px-3 py-1.5 bg-ink text-paper transition-colors">#1</button>
+            <button id="btn-order-1" onclick="loadOrderPuzzle(1)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
+            <button id="btn-order-2" onclick="loadOrderPuzzle(2)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
           </div>
-          <button onclick="toggleOrderModal('order-rules-modal', true)" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark text-xs font-semibold transition-colors">
+          <button onclick="toggleOrderModal('order-rules-modal', true)" class="shrink-0 px-3 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark active:bg-paperDark text-xs font-semibold transition-colors">
             How to Play
           </button>
         </div>
@@ -382,11 +389,11 @@
 
     <!-- Scrollable Middle Workspace: Order in the House -->
     <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-      <div class="max-w-2xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 space-y-4">
+      <div class="max-w-2xl w-full mx-auto px-3 sm:px-4 pt-3.5 sm:pt-7 pb-6 space-y-4">
         <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
-          <div class="border-b border-rule pb-3 mb-3">
+          <div class="hidden sm:block border-b border-rule pb-2.5 mb-2.5">
             <span id="order-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">World &amp; Science Milestones</span>
-            <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">Oldest to Most Recent</h2>
+            <h2 class="font-serif text-base sm:text-xl font-bold leading-tight mt-1">Oldest to Most Recent</h2>
           </div>
 
           <!-- Top Direction Marker -->
@@ -404,7 +411,7 @@
           </div>
 
           <!-- Attempt History Strip -->
-          <div id="order-history-box" class="hidden mt-4 pt-3 border-t border-dashed border-rule">
+          <div id="order-history-box" class="hidden mt-3.5 pt-3 border-t border-dashed border-rule">
             <div class="text-[10px] font-mono uppercase tracking-wider text-inkMuted font-bold mb-2">Previous Guesses</div>
             <div id="order-history-list" class="space-y-1.5"></div>
           </div>
@@ -412,10 +419,10 @@
       </div>
     </main>
 
-    <!-- Pinned Bottom Dock: Guesses Left + Submit -->
+    <!-- Pinned Bottom Dock: Guesses Left + Rules & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
-        <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+        <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
             <span id="order-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold"></span>
@@ -425,44 +432,52 @@
           </div>
         </div>
 
-        <button id="btn-order-submit" onclick="submitOrderGuess()" class="w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
-          <span id="btn-order-submit-label">Submit</span>
-        </button>
+        <div class="grid grid-cols-2 sm:grid-cols-1 gap-2.5 sm:gap-3">
+          <button type="button" onclick="toggleOrderModal('order-rules-modal', true)" class="sm:hidden py-2.5 px-3 rounded-xl border-2 border-ink bg-ink hover:bg-slate-800 active:bg-slate-800 text-paper font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <span>Rules</span>
+          </button>
+
+          <button id="btn-order-submit" onclick="submitOrderGuess()" class="w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <span id="btn-order-submit-label">Submit</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- How to Play Modal -->
     <div id="order-rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-card">
-        <div class="flex items-center justify-between border-b border-rule pb-3 mb-4">
-          <h3 class="font-serif text-xl font-bold">How to Play Order in the House</h3>
-          <button onclick="toggleOrderModal('order-rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card">
+        <div class="flex items-center justify-between border-b border-rule px-5 pt-5 pb-3 shrink-0">
+          <h3 class="font-serif text-lg sm:text-xl font-bold">How to Play Order in the House</h3>
+          <button onclick="toggleOrderModal('order-rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark active:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
         </div>
-        <div class="space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
           <p><strong>1. Rank Chronologically:</strong> Use the <strong>↑</strong> and <strong>↓</strong> arrows next to each event to sort all 5 historical events from <strong>Oldest (#1)</strong> at the top to <strong>Most Recent (#5)</strong> at the bottom.</p>
           <p><strong>2. Mastermind Clues:</strong> When you hit <strong>Submit</strong>, we tell you <strong>how many of the 5 events are in their exact right spot</strong>—without revealing which ones or their years!</p>
           <p><strong>3. Deduce in 4 Guesses:</strong> Swap events and watch your exact-match count go up or down to lock in all 5 before your 4 guesses run out. All years and historical notes are revealed at the end.</p>
         </div>
-        <button onclick="toggleOrderModal('order-rules-modal', false)" class="mt-5 w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
-          Got It — Start Ordering
-        </button>
+        <div class="px-5 pb-5 pt-3 border-t border-rule bg-paper shrink-0">
+          <button onclick="toggleOrderModal('order-rules-modal', false)" class="w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
+            Got It — Start Ordering
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- End-of-Puzzle Review Modal -->
     <div id="order-end-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card text-center">
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="order-end-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M6 12L10 16L18 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3 id="order-end-title" class="font-serif text-2xl font-bold">Order Restored!</h3>
+          <h3 id="order-end-title" class="font-serif text-xl sm:text-2xl font-bold">Order Restored!</h3>
           <p id="order-end-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">All 5 events placed in true chronological order.</p>
         </div>
 
@@ -473,7 +488,7 @@
           </div>
         </div>
 
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-4 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-order-next" onclick="nextOrderPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -494,9 +509,9 @@
   <!-- ========================================================= -->
   <div id="view-game-staircase" class="hidden flex-1 min-h-0 flex flex-col">
 
-    <!-- Pinned Sub-Header -->
-    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
-      <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+    <!-- Pinned Sub-Header (Desktop only on mobile) -->
+    <header class="hidden sm:block shrink-0 border-b-2 border-ink bg-paper z-30">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -514,11 +529,11 @@
         <!-- Puzzle Switcher & How to Play -->
         <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end sm:gap-3">
           <div class="flex rounded-lg border border-ink overflow-hidden bg-white text-xs font-semibold">
-            <button id="btn-stair-0" onclick="loadStairPuzzle(0)" class="px-2.5 py-1.5 bg-ink text-paper transition-colors">#1</button>
-            <button id="btn-stair-1" onclick="loadStairPuzzle(1)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
-            <button id="btn-stair-2" onclick="loadStairPuzzle(2)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
+            <button id="btn-stair-0" onclick="loadStairPuzzle(0)" class="px-3 py-1.5 bg-ink text-paper transition-colors">#1</button>
+            <button id="btn-stair-1" onclick="loadStairPuzzle(1)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
+            <button id="btn-stair-2" onclick="loadStairPuzzle(2)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
           </div>
-          <button onclick="toggleModal('stair-rules-modal', true)" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark text-xs font-semibold transition-colors">
+          <button onclick="toggleModal('stair-rules-modal', true)" class="shrink-0 px-3 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark active:bg-paperDark text-xs font-semibold transition-colors">
             How to Play
           </button>
         </div>
@@ -527,12 +542,12 @@
 
     <!-- Scrollable Middle Workspace: Anagram Staircase -->
     <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-      <div class="max-w-3xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 space-y-4">
+      <div class="max-w-3xl w-full mx-auto px-3 sm:px-4 pt-3.5 sm:pt-7 pb-6 space-y-4">
         <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
-          <div class="border-b border-rule pb-3 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="hidden sm:flex border-b border-rule pb-2.5 mb-3 flex-wrap items-center justify-between gap-2">
             <div>
               <span id="stair-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">Classic 9-Step Climb</span>
-              <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">1 to 9 Letters</h2>
+              <h2 class="font-serif text-base sm:text-xl font-bold leading-tight mt-1">1 to 9 Letters</h2>
             </div>
             <div class="flex items-center gap-2">
               <span id="stair-solved-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-paperDark border border-rule text-ink">0 / 9 Steps</span>
@@ -545,10 +560,10 @@
       </div>
     </main>
 
-    <!-- Pinned Bottom Dock: Guesses Left + Submit -->
+    <!-- Pinned Bottom Dock: Guesses Left + Rules & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
-        <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+        <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
             <span id="stair-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold">● ● ●</span>
@@ -558,44 +573,52 @@
           </div>
         </div>
 
-        <button id="btn-stair-submit" type="button" onclick="checkAllStairSteps()" class="w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all">
-          <span id="btn-stair-submit-label">Submit</span>
-        </button>
+        <div class="grid grid-cols-2 sm:grid-cols-1 gap-2.5 sm:gap-3">
+          <button type="button" onclick="toggleModal('stair-rules-modal', true)" class="sm:hidden py-2.5 px-3 rounded-xl border-2 border-ink bg-ink hover:bg-slate-800 active:bg-slate-800 text-paper font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <span>Rules</span>
+          </button>
+
+          <button id="btn-stair-submit" type="button" onclick="checkAllStairSteps()" class="w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <span id="btn-stair-submit-label">Submit</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- How to Play Modal -->
     <div id="stair-rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-card">
-        <div class="flex items-center justify-between border-b border-rule pb-3 mb-4">
-          <h3 class="font-serif text-xl font-bold">How to Play Anagram Staircase</h3>
-          <button onclick="toggleModal('stair-rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card">
+        <div class="flex items-center justify-between border-b border-rule px-5 pt-5 pb-3 shrink-0">
+          <h3 class="font-serif text-lg sm:text-xl font-bold">How to Play Anagram Staircase</h3>
+          <button onclick="toggleModal('stair-rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark active:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
         </div>
-        <div class="space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
           <p><strong>1. Climb 1 to 9 Letters:</strong> Step 1 starts with a <strong>1-letter</strong> answer, Step 2 has <strong>2 letters</strong>, and so on up to <strong>9 letters</strong>.</p>
           <p><strong>2. Anagram + 1 New Letter:</strong> Every step uses <strong>all the letters from the previous step</strong> (rearranged in any order) plus <strong>1 brand-new letter</strong>.</p>
           <p><strong>3. Solve in 3 Guesses:</strong> Type into any step box and press <strong>Enter</strong> to jump to the next step, or press <strong>Submit</strong> to check your staircase. Correct words lock in and highlight the new letter added; wrong or incomplete rows highlight in red and cost 1 of your <strong>3 guesses</strong>.</p>
         </div>
-        <button onclick="toggleModal('stair-rules-modal', false)" class="mt-5 w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
-          Got It — Start Climbing
-        </button>
+        <div class="px-5 pb-5 pt-3 border-t border-rule bg-paper shrink-0">
+          <button onclick="toggleModal('stair-rules-modal', false)" class="w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
+            Got It — Start Climbing
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- End-of-Puzzle Modal -->
     <div id="stair-end-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card text-center">
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="stair-end-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M6 12L10 16L18 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3 id="stair-end-title" class="font-serif text-2xl font-bold">Summit Reached!</h3>
+          <h3 id="stair-end-title" class="font-serif text-xl sm:text-2xl font-bold">Summit Reached!</h3>
           <p id="stair-end-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">Every step unscrambled from 1 to 9 letters.</p>
         </div>
 
@@ -606,7 +629,7 @@
           </div>
         </div>
 
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-4 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-stair-next" onclick="nextStairPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -627,9 +650,9 @@
   <!-- ========================================================= -->
   <div id="view-game-tribonds" class="hidden flex-1 min-h-0 flex flex-col">
 
-    <!-- Pinned Sub-Header -->
-    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
-      <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+    <!-- Pinned Sub-Header (Desktop only on mobile) -->
+    <header class="hidden sm:block shrink-0 border-b-2 border-ink bg-paper z-30">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -650,11 +673,11 @@
         <!-- Puzzle Switcher & How to Play -->
         <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end sm:gap-3">
           <div class="flex rounded-lg border border-ink overflow-hidden bg-white text-xs font-semibold">
-            <button id="btn-tri-0" onclick="loadTribondPuzzle(0)" class="px-2.5 py-1.5 bg-ink text-paper transition-colors">#1</button>
-            <button id="btn-tri-1" onclick="loadTribondPuzzle(1)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
-            <button id="btn-tri-2" onclick="loadTribondPuzzle(2)" class="px-2.5 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
+            <button id="btn-tri-0" onclick="loadTribondPuzzle(0)" class="px-3 py-1.5 bg-ink text-paper transition-colors">#1</button>
+            <button id="btn-tri-1" onclick="loadTribondPuzzle(1)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#2</button>
+            <button id="btn-tri-2" onclick="loadTribondPuzzle(2)" class="px-3 py-1.5 border-l border-ink hover:bg-paperDark transition-colors">#3</button>
           </div>
-          <button onclick="toggleModal('tri-rules-modal', true)" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark text-xs font-semibold transition-colors">
+          <button onclick="toggleModal('tri-rules-modal', true)" class="shrink-0 px-3 py-1.5 rounded-lg border border-ink bg-paper hover:bg-paperDark active:bg-paperDark text-xs font-semibold transition-colors">
             How to Play
           </button>
         </div>
@@ -663,12 +686,12 @@
 
     <!-- Scrollable Middle Workspace: Tribonds -->
     <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-      <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 space-y-4">
+      <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 pt-3.5 sm:pt-7 pb-6 space-y-4">
         <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
-          <div class="border-b border-rule pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="hidden sm:flex border-b border-rule pb-2.5 mb-3 flex-wrap items-center justify-between gap-2">
             <div>
               <span id="tri-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">Everyday Connections</span>
-              <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">What Do These Three Share?</h2>
+              <h2 class="font-serif text-base sm:text-xl font-bold leading-tight mt-1">What Do These Three Share?</h2>
             </div>
             <span id="tri-solved-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-paperDark border border-rule text-ink">0 / 4 Solved</span>
           </div>
@@ -682,11 +705,11 @@
       </div>
     </main>
 
-    <!-- Pinned Bottom Dock: Letter Tally Tray + Guesses Left + Submit -->
+    <!-- Pinned Bottom Dock: Letter Tally Tray + Guesses Left + Rules & Submit -->
     <div id="tri-pinned-dock" class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
         <!-- Letter Tally Card Container -->
-        <aside id="tri-tally-tray" class="bg-white border-2 border-ink rounded-2xl p-2.5 sm:p-3 shadow-card">
+        <aside id="tri-tally-tray" class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-3 shadow-none sm:shadow-card">
           <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-rule">
             <span class="text-[11px] font-mono uppercase tracking-wider font-bold text-ink">Letter Tally</span>
             <span id="tri-tally-remaining" class="text-[11px] font-mono font-semibold text-inkMuted"></span>
@@ -694,7 +717,7 @@
           <div id="tri-tally-grid" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5"></div>
         </aside>
 
-        <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+        <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
             <span id="tri-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold"></span>
@@ -704,44 +727,52 @@
           </div>
         </div>
 
-        <button id="btn-tri-submit" type="button" onclick="submitTribondGuess()" class="w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
-          <span id="btn-tri-submit-label">Submit</span>
-        </button>
+        <div class="grid grid-cols-2 sm:grid-cols-1 gap-2.5 sm:gap-3">
+          <button type="button" onclick="toggleModal('tri-rules-modal', true)" class="sm:hidden py-2.5 px-3 rounded-xl border-2 border-ink bg-ink hover:bg-slate-800 active:bg-slate-800 text-paper font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <span>Rules</span>
+          </button>
+
+          <button id="btn-tri-submit" type="button" onclick="submitTribondGuess()" class="w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <span id="btn-tri-submit-label">Submit</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- How to Play Modal -->
     <div id="tri-rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-card">
-        <div class="flex items-center justify-between border-b border-rule pb-3 mb-4">
-          <h3 class="font-serif text-xl font-bold">How to Play Tribonds</h3>
-          <button onclick="toggleModal('tri-rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card">
+        <div class="flex items-center justify-between border-b border-rule px-5 pt-5 pb-3 shrink-0">
+          <h3 class="font-serif text-lg sm:text-xl font-bold">How to Play Tribonds</h3>
+          <button onclick="toggleModal('tri-rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark active:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
         </div>
-        <div class="space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 py-4 space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
           <p><strong>1. Spot the Common Link:</strong> Each of the 4 rows lists <strong>three seemingly unrelated items</strong> that share one hidden trait or word association.</p>
           <p><strong>2. Fill the Missing Letters:</strong> Each row reveals one anchor letter and blank squares for the remaining letters of the connecting word.</p>
           <p><strong>3. Drag, Tap, or Free-Type (3 Guesses):</strong> Use the pinned <strong>Letter Tally</strong> tray at the bottom—drag any letter tile onto a square or tap a tile to place it in the active square (or use a row's <strong>Clear</strong> button). Press <strong>Submit</strong> within 3 guesses; any incorrect or incomplete rows will be outlined in red.</p>
         </div>
-        <button onclick="toggleModal('tri-rules-modal', false)" class="mt-5 w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
-          Got It — Find the Bonds
-        </button>
+        <div class="px-5 pb-5 pt-3 border-t border-rule bg-paper shrink-0">
+          <button onclick="toggleModal('tri-rules-modal', false)" class="w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
+            Got It — Find the Bonds
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- End-of-Puzzle Modal -->
     <div id="tri-end-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
-      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
+      <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card text-center">
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="tri-end-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M6 12L10 16L18 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
-          <h3 id="tri-end-title" class="font-serif text-2xl font-bold">All Bonds Connected!</h3>
+          <h3 id="tri-end-title" class="font-serif text-xl sm:text-2xl font-bold">All Bonds Connected!</h3>
           <p id="tri-end-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">Every triplet decoded.</p>
         </div>
 
@@ -752,7 +783,7 @@
           </div>
         </div>
 
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-4 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-tri-next" onclick="nextTribondPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1106,14 +1137,14 @@
       if (toolbar && checkLabel && checkBtn && clearBtn) {
         if (isSolved || isFailedOut) {
           clearBtn.classList.add('hidden');
-          toolbar.className = 'grid grid-cols-1';
+          toolbar.className = 'grid grid-cols-2 sm:grid-cols-1 gap-2.5 sm:gap-3';
           checkLabel.textContent = 'View Answers';
-          checkBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all';
+          checkBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           clearBtn.classList.remove('hidden');
-          toolbar.className = 'grid grid-cols-2 gap-3';
+          toolbar.className = 'grid grid-cols-3 sm:grid-cols-2 gap-2.5 sm:gap-3';
           checkLabel.textContent = 'Submit';
-          checkBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all';
+          checkBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
@@ -1305,47 +1336,56 @@
           ? `${linesDrawn} / ${requiredLines} Lines`
           : `${requiredLines} Lines Total`;
         budgetBadge.className = lineMismatch
-          ? 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-rose-100 border border-rose-500 text-rose-900 font-bold'
+          ? 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 mb-1 sm:mb-0 rounded-md bg-rose-100 border border-rose-500 text-rose-900 font-bold'
           : isSolved
-          ? 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-emerald-100 border border-emerald-500 text-emerald-900 font-bold'
-          : 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold';
+          ? 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 mb-1 sm:mb-0 rounded-md bg-emerald-100 border border-emerald-500 text-emerald-900 font-bold'
+          : 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 mb-1 sm:mb-0 rounded-md bg-ink text-paper font-bold';
       }
 
       const quotaListEl = document.getElementById('quota-list');
       if (quotaListEl) {
         quotaListEl.innerHTML = '';
 
-        Object.entries(puzzle.quotas).forEach(([catKey, target]) => {
+        Object.entries(puzzle.quotas).forEach(([catKey, target], qIdx) => {
           const meta = CATEGORIES[catKey];
           const current = catCounts[catKey];
           const isForbidden = target === 0;
           const isActiveHighlight = highlightedCat === catKey;
           const isFailed = showFeedback && current !== target;
 
-          let rowStyle = 'border-rule bg-paper/60 hover:bg-paperDark/70';
-          let badgeStyle = isForbidden
+          let rowStyle = isActiveHighlight
+            ? 'text-sky-900 underline decoration-2 decoration-sky-500 sm:no-underline sm:border-rule sm:bg-paper/60 sm:hover:bg-paperDark/70 sm:ring-2 sm:ring-sky-500 sm:bg-sky-50/70'
+            : isFailed
+            ? 'text-rose-900 sm:border-rose-500 sm:bg-rose-50'
+            : 'text-ink sm:border-rule sm:bg-paper/60 sm:hover:bg-paperDark/70';
+
+          let badgeStyle = isFailed
+            ? 'bg-rose-100 border-rose-500 text-rose-900'
+            : isForbidden
             ? 'bg-amber-50 border-amber-300 text-amber-900'
             : 'bg-white border-rule text-ink';
 
-          if (isFailed) {
-            rowStyle = 'border-rose-500 bg-rose-50';
-            badgeStyle = 'bg-rose-100 border-rose-500 text-rose-900';
-          }
-
-          if (isActiveHighlight) {
-            rowStyle += ' ring-2 ring-sky-500 bg-sky-50/70';
+          if (qIdx === 0) {
+            rowStyle += ' mb-2.5 sm:mb-0';
           }
 
           const badgeText = isForbidden
             ? (showFeedback ? `${current} / 0 (Avoid)` : `0 (Avoid)`)
             : (showFeedback ? `${current} / ${target}` : `× ${target}`);
 
-          const item = document.createElement('button');
-          item.type = 'button';
+          const item = document.createElement('div');
+          item.role = 'button';
+          item.tabIndex = 0;
           item.onclick = () => toggleCategoryHighlight(catKey);
-          item.className = `w-full text-left flex items-center justify-between px-3 py-2 rounded-xl border ${rowStyle} transition-all cursor-pointer`;
+          item.onkeydown = (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleCategoryHighlight(catKey);
+            }
+          };
+          item.className = `w-full text-left flex items-center justify-between gap-2 px-1 py-1 sm:px-3 sm:py-2 sm:rounded-xl sm:border ${rowStyle} transition-all cursor-pointer`;
           item.innerHTML = `
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 min-w-0">
               <span class="w-3 h-3 rounded-sm ${meta.dot} border border-ink/20 shrink-0"></span>
               <span class="text-xs sm:text-sm font-semibold">${meta.label}</span>
             </div>
@@ -1368,16 +1408,17 @@
             const isFound = visitedSymbols.has(clue.symbol);
             const isFailed = showFeedback && !isFound;
 
-            let rowClass = 'border-rule bg-paper/50 text-ink';
-            let statusBadge = '<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-rule text-inkMuted shrink-0">Must lie on path</span>';
+            let rowClass = isFailed
+              ? 'text-rose-950 sm:border-rose-500 sm:bg-rose-50'
+              : 'text-ink sm:border-rule sm:bg-paper/50';
+            let statusBadge = '<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-white sm:bg-paperDark border border-rule text-inkMuted shrink-0">Must lie on path</span>';
 
             if (isFailed) {
-              rowClass = 'border-rose-500 bg-rose-50 text-rose-950';
               statusBadge = '<span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-rose-100 border border-rose-500 text-rose-900 shrink-0">Missing</span>';
             }
 
             const row = document.createElement('div');
-            row.className = `flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${rowClass} text-xs transition-colors`;
+            row.className = `flex items-center justify-between gap-2 px-1 py-1 sm:px-3 sm:py-2 sm:rounded-xl sm:border ${rowClass} text-xs transition-colors`;
             row.innerHTML = `
               <span class="leading-snug font-medium">“${clue.hint}”</span>
               ${statusBadge}
@@ -1919,13 +1960,13 @@
       if (subBtn && subLbl) {
         if (orderSolved) {
           subLbl.textContent = 'View Chronology ✓';
-          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else if (orderFailedOut) {
           subLbl.textContent = 'Out of Guesses — View Answers';
-          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-900 font-bold text-sm flex items-center justify-center transition-all';
+          subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-900 font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           subLbl.textContent = 'Submit';
-          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
@@ -2271,10 +2312,10 @@
       if (submitBtn && submitLbl) {
         if (isComplete) {
           submitLbl.textContent = 'View Answers';
-          submitBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all';
+          submitBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           submitLbl.textContent = 'Submit';
-          submitBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all';
+          submitBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
@@ -2309,12 +2350,16 @@
               <span class="text-ink font-medium truncate">${step.clue}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="font-mono text-[10px] font-bold text-inkMuted">+${step.added}</span>
-              <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-white border border-ink text-ink">${step.word}</span>
-            </div>
-          `;
-          revealList.appendChild(item);
-        });
+            <button type="button" onclick="this.blur(); moveOrderItem(${idx}, -1)" ${isFirst || locked ? 'disabled' : ''} class="order-arrow-btn w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-ink bg-white active:bg-paperDark disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center font-bold text-sm sm:text-xs transition-colors touch-manipulation" aria-label="Move up">
+              ↑
+            </button>
+            <button type="button" onclick="this.blur(); moveOrderItem(${idx}, 1)" ${isLast || locked ? 'disabled' : ''} class="order-arrow-btn w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-ink bg-white active:bg-paperDark disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center font-bold text-sm sm:text-xs transition-colors touch-manipulation" aria-label="Move down">
+              ↓
+            </button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
       }
 
       toggleModal('stair-end-modal', true);
@@ -2341,49 +2386,19 @@
             items: ['Clock', 'Golf Club', 'Mountain'],
             word: 'FACE',
             revealed: [1],
-            note: 'A clock has a dial face, a golf club strikes the ball with its clubface, and climbers scale a mountain face.'
+            note: 'A clock has a dial face, a golf club has a striking face, and a mountain has a steep rock face.'
           },
           {
-            items: ['Bicycle', 'Umbrella', 'Wagon'],
-            word: 'SPOKES',
+            items: ['Book', 'Tree', 'Newspaper'],
+            word: 'LEAVES',
             revealed: [2],
-            note: 'Bicycles, umbrellas, and wooden wagon wheels all rely on radiating spokes for support.'
+            note: 'A book has printed leaves, a tree has foliage leaves, and a newspaper is made of folded leaves.'
           },
           {
-            items: ['Needle', 'Potato', 'Hurricane'],
-            word: 'EYE',
-            revealed: [1],
-            note: 'Thread passes through the eye of a needle, sprouts grow from the eye of a potato, and calm sits in the eye of a hurricane.'
-          }
-        ]
-      },
-      {
-        badge: 'Issue #2',
-        theme: 'Wordplay & Double Meanings',
-        rows: [
-          {
-            items: ['Bank', 'Bed', 'Mouth'],
-            word: 'RIVER',
-            revealed: [2],
-            note: 'Every river has banks along its sides, a riverbed underneath, and a mouth where it meets the sea.'
-          },
-          {
-            items: ['Guitar', 'Car', 'Airplane'],
-            word: 'BODY',
-            revealed: [1],
-            note: 'An acoustic guitar has a hollow resonant body, while a car and an airplane have an outer body frame.'
-          },
-          {
-            items: ['Tree', 'Elephant', 'Car'],
-            word: 'TRUNK',
-            revealed: [2],
-            note: 'A tree has a wooden trunk, an elephant has a prehensile trunk, and a car has a rear storage trunk.'
-          },
-          {
-            items: ['Saw', 'Comb', 'Zipper'],
-            word: 'TEETH',
-            revealed: [2],
-            note: 'A saw blade has cutting teeth, a comb has closely spaced teeth, and a zipper interlocks metal or plastic teeth.'
+            items: ['Key', 'Shoe', 'River'],
+            word: 'TONGUE',
+            revealed: [3],
+            note: 'A key has a tongue/ward, a shoe has a tongue under the laces, and a river can form a tongue of land.'
           }
         ]
       },
@@ -2735,7 +2750,7 @@
         const itemsHtml = row.items
           .map(
             (item) =>
-              `<span class="px-2.5 py-1 rounded-lg bg-white border border-ink text-xs sm:text-sm font-bold text-ink shadow-2xs">${item}</span>`
+              `<span class="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-lg bg-white border border-ink text-xs sm:text-sm font-bold text-ink shadow-2xs">${item}</span>`
           )
           .join('<span class="text-inkMuted font-bold text-xs">+</span>');
 
@@ -2755,7 +2770,7 @@
         bottomBar.className = 'flex items-center justify-between gap-2 pt-2 border-t border-rule/70';
 
         const tilesWrap = document.createElement('div');
-        tilesWrap.className = 'flex items-center gap-1';
+        tilesWrap.className = 'flex items-center gap-1 overflow-x-auto';
 
         for (let cIdx = 0; cIdx < row.word.length; cIdx++) {
           const ch = row.word[cIdx];
@@ -2788,10 +2803,10 @@
             btn.type = 'button';
             btn.setAttribute('aria-label', `Row ${rIdx + 1}, letter ${cIdx + 1}`);
             btn.className = isActive
-              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-emerald-600 ring-2 ring-emerald-500/40 bg-amber-50 text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all'
+              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-emerald-600 ring-2 ring-emerald-500/40 bg-amber-50 text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation'
               : slot && slot.filled
-              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-ink bg-white hover:bg-paperDark text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all'
-              : 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-dashed border-ink/60 bg-white hover:border-ink text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all';
+              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-ink bg-white active:bg-paperDark text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation'
+              : 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-dashed border-ink/60 bg-white active:border-ink text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation';
             btn.textContent = slot && slot.filled ? slot.filled : '';
 
             btn.addEventListener('click', () => selectTriSlot(slotIdx));
@@ -2818,7 +2833,7 @@
           const rowClearBtn = document.createElement('button');
           rowClearBtn.type = 'button';
           rowClearBtn.onclick = () => clearTribondRow(rIdx);
-          rowClearBtn.className = 'shrink-0 px-2.5 py-1.5 rounded-lg border border-ink bg-white hover:bg-paperDark text-[11px] font-bold text-ink transition-colors';
+          rowClearBtn.className = 'shrink-0 px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-lg border border-ink bg-white hover:bg-paperDark active:bg-paperDark text-xs sm:text-[11px] font-bold text-ink transition-colors touch-manipulation';
           rowClearBtn.textContent = 'Clear';
           bottomBar.appendChild(rowClearBtn);
         }
@@ -2867,7 +2882,7 @@
           chip.draggable = !depleted;
           chip.className = depleted
             ? 'relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl border border-rule bg-paper/60 text-inkMuted/45 font-mono text-sm font-extrabold flex items-center justify-center cursor-not-allowed select-none'
-            : 'relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl border-2 border-ink bg-paper hover:bg-amber-50 active:translate-y-0.5 text-ink font-mono text-sm font-extrabold flex items-center justify-center shadow-2xs cursor-grab active:cursor-grabbing select-none transition-all';
+            : 'relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl border-2 border-ink bg-white hover:bg-amber-50 active:translate-y-0.5 text-ink font-mono text-sm font-extrabold flex items-center justify-center shadow-2xs cursor-grab active:cursor-grabbing select-none transition-all';
 
           chip.innerHTML = `
             <span>${letter}</span>
@@ -2913,10 +2928,10 @@
       if (subBtn && subLbl) {
         if (triCompleted || triFailedOut) {
           subLbl.textContent = 'View Answers';
-          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           subLbl.textContent = 'Submit';
-          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
