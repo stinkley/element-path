@@ -838,19 +838,38 @@
           ctx.fillStyle = '#1C1917';
           ctx.fillRect(0, 0, size, size);
 
-          // Render the puzzle-piece SVG icon centered on the tile
-          const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"><path d="M16 7H19C20.10457 7 21 7.89543 21 9V12C19.89543 11.44772 18.55228 11.89543 18 13C17.68524 13.62951 17.68524 14.37049 18 15C18.55228 16.10457 19.89543 16.55228 21 16V19C21 20.10457 20.10457 21 19 21H9C7.89543 21 7 20.10457 7 19V16C5.89543 16.55228 4.55228 16.10457 4 15C3.68524 14.37049 3.68524 13.62951 4 13C4.55228 11.89543 5.89543 11.44772 7 12V9C7 7.89543 7.89543 7 9 7H12C11.44772 5.89543 11.89543 4.55228 13 4C13.62951 3.68524 14.37049 3.68524 15 4C16.10457 4.55228 16.55228 5.89543 16 7Z" stroke="#FAF7F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-          const img = new Image();
-          const iconSize = Math.round(size * 0.62);
-          const offset = Math.round((size - iconSize) / 2);
-          img.onload = () => {
-            ctx.drawImage(img, offset, offset, iconSize, iconSize);
-          };
-          img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup)}`;
-          ctx.drawImage(img, offset, offset, iconSize, iconSize);
+          // Draw the puzzle-piece path synchronously on a 24x24 virtual grid
+          const iconSize = size * 0.62;
+          const offset = (size - iconSize) / 2;
+          const scale = iconSize / 24;
+
+          ctx.save();
+          ctx.translate(offset, offset);
+          ctx.scale(scale, scale);
+          ctx.strokeStyle = '#FAF7F2';
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          const puzzlePath = new Path2D(
+            'M16 7H19C20.10457 7 21 7.89543 21 9V12C19.89543 11.44772 18.55228 11.89543 18 13C17.68524 13.62951 17.68524 14.37049 18 15C18.55228 16.10457 19.89543 16.55228 21 16V19C21 20.10457 20.10457 21 19 21H9C7.89543 21 7 20.10457 7 19V16C5.89543 16.55228 4.55228 16.10457 4 15C3.68524 14.37049 3.68524 13.62951 4 13C4.55228 11.89543 5.89543 11.44772 7 12V9C7 7.89543 7.89543 7 9 7H12C11.44772 5.89543 11.89543 4.55228 13 4C13.62951 3.68524 14.37049 3.68524 15 4C16.10457 4.55228 16.55228 5.89543 16 7Z'
+          );
+          ctx.stroke(puzzlePath);
+          ctx.restore();
 
           return canvas.toDataURL('image/png');
         };
+
+        const icon192 = makePngIcon(192);
+        const icon512 = makePngIcon(512);
+
+        let appleTouchIcon = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleTouchIcon) {
+          appleTouchIcon = document.createElement('link');
+          appleTouchIcon.rel = 'apple-touch-icon';
+          document.head.appendChild(appleTouchIcon);
+        }
+        appleTouchIcon.href = icon192;
 
         const manifest = {
           name: 'Daily Puzzles',
@@ -860,8 +879,8 @@
           background_color: '#FAF7F2',
           theme_color: '#F0EBE1',
           icons: [
-            { src: makePngIcon(192), sizes: '192x192', type: 'image/png' },
-            { src: makePngIcon(512), sizes: '512x512', type: 'image/png' }
+            { src: icon192, sizes: '192x192', type: 'image/png' },
+            { src: icon512, sizes: '512x512', type: 'image/png' }
           ]
         };
 
