@@ -2494,31 +2494,31 @@
         const isRevealedStep = stairFailedOut && !isSolvedStep;
         const isWrongStep = stairWrongSteps[idx];
 
-        let rowClass = 'border-rule bg-paper/45';
+        let rowClass = 'border-rule bg-transparent sm:border-rule sm:bg-paper/45';
         if (isSolvedStep) {
-          rowClass = 'border-emerald-600 bg-emerald-50/85';
+          rowClass = 'border-emerald-300/80 sm:border-emerald-600 bg-emerald-50/75 sm:bg-emerald-50/85';
         } else if (isRevealedStep) {
-          rowClass = 'border-amber-400 bg-amber-50/70';
+          rowClass = 'border-amber-300/80 sm:border-amber-400 bg-amber-50/60 sm:bg-amber-50/70';
         } else if (isWrongStep) {
-          rowClass = 'border-red-600 ring-2 ring-red-500/40 bg-red-50/60';
+          rowClass = 'border-red-500 ring-2 ring-red-500/30 bg-red-50/60';
         }
 
         const row = document.createElement('div');
-        row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 ${rowClass} transition-colors`;
+        row.className = `flex flex-row items-center justify-between gap-2.5 sm:gap-2 px-1 py-3 sm:px-3 sm:py-2.5 rounded-none sm:rounded-xl border-b sm:border-2 ${rowClass} transition-colors`;
 
         const leftDiv = document.createElement('div');
-        leftDiv.className = 'flex items-start sm:items-center gap-2.5 min-w-0 flex-1';
+        leftDiv.className = 'flex items-center gap-2 min-w-0 flex-1';
         leftDiv.innerHTML = `
-          <span class="w-6 h-6 rounded-lg ${isSolvedStep ? 'bg-emerald-400 text-ink' : 'bg-ink text-paper'} border border-ink font-mono text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <span class="w-6 h-6 rounded-lg ${isSolvedStep ? 'bg-emerald-400 text-ink' : 'bg-ink text-paper'} border border-ink font-mono text-xs font-extrabold flex items-center justify-center shrink-0">
             ${len}
           </span>
-          <span class="text-xs sm:text-sm font-medium text-ink leading-snug">
+          <span class="text-sm font-medium text-ink leading-snug break-words">
             ${step.clue}
           </span>
         `;
 
         const rightDiv = document.createElement('div');
-        rightDiv.className = 'flex items-center justify-end gap-2 shrink-0 pl-8 sm:pl-0';
+        rightDiv.className = 'flex items-center justify-end gap-1.5 sm:gap-2 shrink-0';
 
         if (isSolvedStep || isRevealedStep) {
           rightDiv.innerHTML = `
@@ -2538,7 +2538,7 @@
           input.value = stairInputs[idx] || '';
           input.placeholder = '•'.repeat(len);
           input.setAttribute('aria-label', `Step ${len} answer`);
-          input.className = `w-36 sm:w-40 px-2.5 py-1.5 rounded-lg border-2 ${isWrongStep ? 'border-red-600 bg-white text-red-950' : 'border-ink bg-white text-ink'} font-mono text-base sm:text-sm font-bold uppercase tracking-wider text-right focus:outline-none focus:ring-2 focus:ring-sky-500`;
+          input.className = `w-28 sm:w-40 px-2.5 py-1.5 rounded-lg border-2 ${isWrongStep ? 'border-red-600 bg-white text-red-950' : 'border-ink bg-white text-ink'} font-mono text-base sm:text-sm font-bold uppercase tracking-wider text-right focus:outline-none focus:ring-2 focus:ring-sky-500`;
           input.addEventListener('input', (e) => handleStairInput(idx, e.target.value));
           input.addEventListener('keydown', (e) => handleStairKeydown(e, idx));
           rightDiv.appendChild(input);
@@ -2993,17 +2993,17 @@
         const isRevealedFail = triFailedOut && !isSolvedRow;
         const isWrongRow = triWrongRows[rIdx] && !isSolvedRow && !isRevealedFail;
 
-        let cardClass = 'border-rule bg-paper/45';
+        let cardClass = 'border-rule bg-transparent sm:bg-paper/45';
         if (isSolvedRow) {
-          cardClass = 'border-emerald-600 bg-emerald-50/85';
+          cardClass = 'border-emerald-300/80 sm:border-emerald-600 bg-emerald-50/75 sm:bg-emerald-50/85';
         } else if (isRevealedFail) {
-          cardClass = 'border-amber-400 bg-amber-50/70';
+          cardClass = 'border-amber-300/80 sm:border-amber-400 bg-amber-50/60 sm:bg-amber-50/70';
         } else if (isWrongRow) {
-          cardClass = 'border-red-600 ring-2 ring-red-500/40 bg-red-50/60';
+          cardClass = 'border-red-500 ring-2 ring-red-500/30 bg-red-50/60';
         }
 
         const card = document.createElement('div');
-        card.className = `p-3 sm:p-3.5 rounded-xl border-2 ${cardClass} transition-colors space-y-2.5`;
+        card.className = `py-3 px-0.5 sm:p-3.5 rounded-none sm:rounded-xl border-b sm:border-2 ${cardClass} transition-colors space-y-2.5`;
 
         const itemsHtml = row.items
           .map(
@@ -3025,7 +3025,7 @@
         topBar.appendChild(leftTop);
 
         const bottomBar = document.createElement('div');
-        bottomBar.className = 'flex items-center justify-between gap-2 pt-2 border-t border-rule/70';
+        bottomBar.className = 'flex items-center justify-between gap-2 pl-[1.875rem] sm:pl-8';
 
         const tilesWrap = document.createElement('div');
         tilesWrap.className = 'flex items-center gap-1.5 overflow-x-auto p-0.5';
