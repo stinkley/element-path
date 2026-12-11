@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Daily Puzzles" />
   <link id="pwa-manifest-link" rel="manifest" />
-  <title>Daily Puzzles — Element Path, Order in the House, Anagram Staircase &amp; Tribonds</title>
+  <title>Daily Puzzles — Elemental, Order in the House, Anagram Staircase &amp; Tribonds</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,7 +92,7 @@
                 <path d="M20 20C17.79086 22.20914 12.41828 20.41828 8 16C3.58172 11.58172 1.79086 6.20914 4 4C6.20914 1.79086 11.58172 3.58172 16 8C20.41828 12.41828 22.20914 17.79086 20 20ZM20 4C22.20914 6.20914 20.41828 11.58172 16 16C11.58172 20.41828 6.20914 22.20914 4 20C1.79086 17.79086 3.58172 12.41828 8 8C12.41828 3.58172 17.79086 1.79086 20 4ZM11 12C11 12.55228 11.44772 13 12 13C12.55228 13 13 12.55228 13 12C13 11.44772 12.55228 11 12 11C11.44772 11 11 11.44772 11 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <span id="mobile-game-picker-label" class="truncate">Element Path</span>
+            <span id="mobile-game-picker-label" class="truncate">Elemental</span>
           </span>
           <svg width="20" height="20" viewBox="0 0 24 24" class="w-5 h-5 shrink-0 text-ink" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -145,7 +145,7 @@
       <!-- Desktop Tabs (>=640px) -->
       <div class="hidden sm:flex items-center gap-2 overflow-x-auto">
         <button id="tab-game-element" onclick="switchGame('element')" class="px-3 py-1.5 rounded-lg border-2 border-ink bg-ink text-paper text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors">
-          <span>Element Path</span>
+          <span>Elemental</span>
         </button>
         <button id="tab-game-order" onclick="switchGame('order')" class="px-3 py-1.5 rounded-lg border-2 border-ink bg-white hover:bg-paper text-ink text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors">
           <span>Order in the House</span>
@@ -209,7 +209,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight leading-none">Element Path</h1>
+              <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-tight leading-none">Elemental</h1>
             </div>
             <p class="text-xs text-inkMuted hidden sm:block mt-0.5">Deduce the segment budget. Trace start to finish orthogonally.</p>
           </div>
@@ -326,7 +326,7 @@
     <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
       <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85dvh] flex flex-col overflow-hidden shadow-card">
         <div class="flex items-center justify-between border-b border-rule px-5 pt-5 pb-3 shrink-0">
-          <h3 class="font-serif text-lg sm:text-xl font-bold">How to Play Element Path</h3>
+          <h3 class="font-serif text-lg sm:text-xl font-bold">How to Play Elemental</h3>
           <button onclick="toggleModal('rules-modal', false)" class="w-8 h-8 rounded-lg hover:bg-paperDark active:bg-paperDark flex items-center justify-center font-bold" aria-label="Close">
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1158,6 +1158,103 @@
     let hasChecked = false;
     let checkCount = 0;
     let activeMobileClueIdx = 0;
+    let failedSolutionPath = null;
+
+    /**
+     * Finds a valid path for a puzzle that satisfies:
+     * - orthogonal steps from start to end without revisiting cells
+     * - strictly increasing atomic number (z)
+     * - exact straight line count (totalLines)
+     * - exact category quotas
+     * - all required elementClues symbols visited
+     */
+    function findSolutionPath(puzzle) {
+      const start = puzzle.start;
+      const end = puzzle.end;
+      const requiredSymbols = new Set((puzzle.elementClues || []).map((c) => c.symbol));
+      const quotaEntries = Object.entries(puzzle.quotas || {});
+      const maxQuotaByCat = {};
+      quotaEntries.forEach(([cat, target]) => {
+        maxQuotaByCat[cat] = target;
+      });
+
+      const dirs = [
+        [-1, 0, 'V'],
+        [1, 0, 'V'],
+        [0, -1, 'H'],
+        [0, 1, 'H']
+      ];
+
+      const startCell = puzzle.cells[start[0]][start[1]];
+      const visited = new Set([`${start[0]},${start[1]}`]);
+      const currentPath = [[start[0], start[1]]];
+
+      const catCounts = { alkali: 0, transition: 0, metalloid: 0, nonmetal: 0, noble: 0, halogen: 0 };
+      catCounts[startCell.cat] = (catCounts[startCell.cat] || 0) + 1;
+
+      const foundSymbols = new Set();
+      if (requiredSymbols.has(startCell.sym)) {
+        foundSymbols.add(startCell.sym);
+      }
+
+      // Prune early if starting cell already exceeds a quota
+      for (const [cat, maxVal] of Object.entries(maxQuotaByCat)) {
+        if ((catCounts[cat] || 0) > maxVal) return null;
+      }
+
+      function dfs(r, c, lastDir, lineCount) {
+        if (lineCount > puzzle.totalLines) return null;
+
+        if (r === end[0] && c === end[1]) {
+          if (lineCount !== puzzle.totalLines) return null;
+          if (foundSymbols.size !== requiredSymbols.size) return null;
+          for (const [cat, target] of quotaEntries) {
+            if ((catCounts[cat] || 0) !== target) return null;
+          }
+          return currentPath.map(([pr, pc]) => [pr, pc]);
+        }
+
+        const currZ = puzzle.cells[r][c].z;
+
+        for (const [dr, dc, dir] of dirs) {
+          const nr = r + dr;
+          const nc = c + dc;
+          if (nr < 0 || nr >= 5 || nc < 0 || nc >= 5) continue;
+
+          const key = `${nr},${nc}`;
+          if (visited.has(key)) continue;
+
+          const nextCell = puzzle.cells[nr][nc];
+          if (nextCell.z <= currZ) continue;
+
+          const nextLines = lastDir === null ? 1 : (lastDir === dir ? lineCount : lineCount + 1);
+          if (nextLines > puzzle.totalLines) continue;
+
+          const nextCatCount = (catCounts[nextCell.cat] || 0) + 1;
+          if (nextCell.cat in maxQuotaByCat && nextCatCount > maxQuotaByCat[nextCell.cat]) {
+            continue;
+          }
+
+          visited.add(key);
+          currentPath.push([nr, nc]);
+          catCounts[nextCell.cat] = nextCatCount;
+          const addedSymbol = requiredSymbols.has(nextCell.sym) && !foundSymbols.has(nextCell.sym);
+          if (addedSymbol) foundSymbols.add(nextCell.sym);
+
+          const res = dfs(nr, nc, dir, nextLines);
+          if (res) return res;
+
+          if (addedSymbol) foundSymbols.delete(nextCell.sym);
+          catCounts[nextCell.cat] = nextCatCount - 1;
+          currentPath.pop();
+          visited.delete(key);
+        }
+
+        return null;
+      }
+
+      return dfs(start[0], start[1], null, 0);
+    }
 
     function loadPuzzle(index) {
       currentPuzzleIndex = index;
@@ -1170,6 +1267,7 @@
       hasChecked = false;
       checkCount = 0;
       activeMobileClueIdx = 0;
+      failedSolutionPath = null;
 
       PUZZLES.forEach((_, idx) => {
         const btn = document.getElementById(`btn-puzzle-${idx}`);
@@ -1700,8 +1798,10 @@
 
     function updateBoardCells() {
       const puzzle = PUZZLES[currentPuzzleIndex];
-      const visitedSet = new Set(path.map(([r, c]) => `${r},${c}`));
-      const [headR, headC] = path[path.length - 1];
+      const showFailedSolution = isFailedOut && Array.isArray(failedSolutionPath) && failedSolutionPath.length > 0;
+      const activePts = showFailedSolution ? failedSolutionPath : path;
+      const visitedSet = new Set(activePts.map(([r, c]) => `${r},${c}`));
+      const [headR, headC] = activePts[activePts.length - 1];
 
       for (let r = 0; r < 5; r++) {
         for (let c = 0; c < 5; c++) {
@@ -1721,10 +1821,12 @@
 
           if (isEndpoint) {
             classes += isVisited
-              ? 'border-emerald-500 bg-ink text-paper shadow-xs '
+              ? (showFailedSolution ? 'border-rose-600 bg-ink text-paper shadow-xs ' : 'border-emerald-500 bg-ink text-paper shadow-xs ')
               : 'border-ink bg-ink text-paper hover:bg-stone-800 ';
           } else if (isVisited) {
-            classes += 'border-emerald-700 bg-emerald-50/90 text-ink shadow-xs ';
+            classes += showFailedSolution
+              ? 'border-rose-600 bg-rose-50/90 text-ink shadow-xs '
+              : 'border-emerald-700 bg-emerald-50/90 text-ink shadow-xs ';
           } else {
             classes += 'border-rule bg-white text-ink hover:border-ink/50 ';
           }
@@ -1750,9 +1852,12 @@
       const svg = document.getElementById('path-svg');
       if (!svg) return;
       svg.innerHTML = '';
-      if (path.length === 0) return;
 
-      const pts = path.map(([r, c]) => ({
+      const showFailedSolution = isFailedOut && Array.isArray(failedSolutionPath) && failedSolutionPath.length > 0;
+      const ptsToDraw = showFailedSolution ? failedSolutionPath : path;
+      if (!ptsToDraw || ptsToDraw.length === 0) return;
+
+      const pts = ptsToDraw.map(([r, c]) => ({
         x: c * 100 + 50,
         y: r * 100 + 50
       }));
@@ -1772,7 +1877,7 @@
         const core = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         core.setAttribute('d', d);
         core.setAttribute('fill', 'none');
-        core.setAttribute('stroke', isSolved ? '#10B981' : '#34D399');
+        core.setAttribute('stroke', showFailedSolution ? '#EF4444' : (isSolved ? '#10B981' : '#34D399'));
         core.setAttribute('stroke-width', '11');
         core.setAttribute('stroke-linecap', 'round');
         core.setAttribute('stroke-linejoin', 'round');
@@ -1785,8 +1890,8 @@
         circle.setAttribute('cx', p.x);
         circle.setAttribute('cy', p.y);
         circle.setAttribute('r', isHead ? '11' : '7');
-        circle.setAttribute('fill', isHead ? '#FBBF24' : '#FFFFFF');
-        circle.setAttribute('stroke', '#1C1917');
+        circle.setAttribute('fill', showFailedSolution ? (isHead ? '#FCA5A5' : '#FEE2E2') : (isHead ? '#FBBF24' : '#FFFFFF'));
+        circle.setAttribute('stroke', showFailedSolution ? '#991B1B' : '#1C1917');
         circle.setAttribute('stroke-width', '3.5');
         svg.appendChild(circle);
       });
@@ -1850,6 +1955,7 @@
       if (failureMsg) {
         if (checkCount >= MAX_GUESSES) {
           isFailedOut = true;
+          failedSolutionPath = findSolutionPath(puzzle);
           setClueError(`Out of guesses (3/3 used). ${failureMsg}`);
           updateAll();
           openEndModal(false);
@@ -1937,7 +2043,7 @@
      */
     const GAME_META = {
       element: {
-        label: 'Element Path',
+        label: 'Elemental',
         icon: '<svg width="20" height="20" viewBox="0 0 24 24" class="w-5 h-5" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 20C17.79086 22.20914 12.41828 20.41828 8 16C3.58172 11.58172 1.79086 6.20914 4 4C6.20914 1.79086 11.58172 3.58172 16 8C20.41828 12.41828 22.20914 17.79086 20 20ZM20 4C22.20914 6.20914 20.41828 11.58172 16 16C11.58172 20.41828 6.20914 22.20914 4 20C1.79086 17.79086 3.58172 12.41828 8 8C12.41828 3.58172 17.79086 1.79086 20 4ZM11 12C11 12.55228 11.44772 13 12 13C12.55228 13 13 12.55228 13 12C13 11.44772 12.55228 11 12 11C11.44772 11 11 11.44772 11 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
       },
       order: {
@@ -2613,16 +2719,12 @@
               <span class="text-ink font-medium truncate">${step.clue}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="this.blur(); moveOrderItem(${idx}, -1)" ${isFirst || locked ? 'disabled' : ''} class="order-arrow-btn w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-ink bg-white active:bg-paperDark disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center font-bold text-sm sm:text-xs transition-colors touch-manipulation" aria-label="Move up">
-              ↑
-            </button>
-            <button type="button" onclick="this.blur(); moveOrderItem(${idx}, 1)" ${isLast || locked ? 'disabled' : ''} class="order-arrow-btn w-9 h-9 sm:w-8 sm:h-8 rounded-lg border border-ink bg-white active:bg-paperDark disabled:opacity-25 disabled:pointer-events-none flex items-center justify-center font-bold text-sm sm:text-xs transition-colors touch-manipulation" aria-label="Move down">
-              ↓
-            </button>
-          </div>
-        `;
-        listEl.appendChild(row);
-      });
+              <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white border border-rule text-inkMuted">+${step.added}</span>
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-white border border-ink text-ink">${step.word}</span>
+            </div>
+          `;
+          revealList.appendChild(item);
+        });
       }
 
       toggleModal('stair-end-modal', true);
