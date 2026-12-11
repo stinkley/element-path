@@ -133,6 +133,23 @@
         </button>
       </div>
     </div>
+
+    <!-- PWA Install Banner (Shown when installable or on iOS Safari) -->
+    <div id="pwa-install-banner" class="hidden border-t border-rule bg-amber-50/95">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2.5 text-xs">
+        <p id="pwa-install-text" class="text-ink font-medium leading-snug">
+          Install <strong>Daily Puzzles</strong> to your home screen for quick access.
+        </p>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="pwa-install-action-btn" type="button" onclick="triggerPwaInstall()" class="px-3 py-1.5 rounded-lg border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold transition-colors">
+            Install
+          </button>
+          <button type="button" onclick="dismissPwaBanner()" class="px-2 py-1.5 rounded-lg border border-rule bg-white hover:bg-paperDark text-inkMuted font-semibold transition-colors">
+            Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
   </nav>
 
   <!-- ========================================================= -->
@@ -3242,30 +3259,127 @@
 
     /**
      * =========================================================
-     * PWA SETUP (DYNAMIC MANIFEST + SERVICE WORKER)
+     * PWA SETUP (PNG ICONS + MANIFEST + INSTALL PROMPT)
      * =========================================================
      */
+    let deferredPwaPrompt = null;
+
+    function createPngIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      // Outer rounded dark badge
+      ctx.fillStyle = '#1C1917';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, size * 0.2);
+      ctx.fill();
+
+      // Inner warm paper card
+      const pad = size * 0.08;
+      ctx.fillStyle = '#FAF7F2';
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, size * 0.14);
+      ctx.fill();
+
+      // Stylized orbital / path arc in ink
+      ctx.strokeStyle = '#1C1917';
+      ctx.lineWidth = Math.max(4, size * 0.055);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.26, -Math.PI * 0.75, Math.PI * 0.65);
+      ctx.stroke();
+
+      // Emerald center node
+      ctx.fillStyle = '#10B981';
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.065, 0, Math.PI * 2);
+      ctx.fill();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function showPwaBanner(mode) {
+      const banner = document.getElementById('pwa-install-banner');
+      const textEl = document.getElementById('pwa-install-text');
+      const actionBtn = document.getElementById('pwa-install-action-btn');
+      if (!banner || !textEl || !actionBtn) return;
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      if (mode === 'ios') {
+        textEl.innerHTML = 'To install on iPhone/iPad: tap <strong>Share</strong> (↑) then <strong>Add to Home Screen</strong>.';
+        actionBtn.classList.add('hidden');
+      } else {
+        textEl.innerHTML = 'Install <strong>Daily Puzzles</strong> to your home screen for quick access.';
+        actionBtn.classList.remove('hidden');
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function dismissPwaBanner() {
+      const banner = document.getElementById('pwa-install-banner');
+      if (banner) banner.classList.add('hidden');
+      try {
+        sessionStorage.setItem('pwaBannerDismissed', '1');
+      } catch (e) {}
+    }
+
+    async function triggerPwaInstall() {
+      if (!deferredPwaPrompt) return;
+      deferredPwaPrompt.prompt();
+      try {
+        await deferredPwaPrompt.userChoice;
+      } catch (e) {}
+      deferredPwaPrompt = null;
+      dismissPwaBanner();
+    }
+
+    window.triggerPwaInstall = triggerPwaInstall;
+    window.dismissPwaBanner = dismissPwaBanner;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      try {
+        if (sessionStorage.getItem('pwaBannerDismissed') === '1') return;
+      } catch (err) {}
+      showPwaBanner('prompt');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPwaPrompt = null;
+      dismissPwaBanner();
+    });
+
     (function initPWA() {
       try {
-        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#1C1917"/><rect x="36" y="36" width="440" height="440" rx="72" fill="#FAF7F2"/><path d="M352 352C308 396 204 360 116 272C28 184 -8 80 36 36" transform="translate(80 80) scale(0.68)" fill="none" stroke="#1C1917" stroke-width="28" stroke-linecap="round"/><circle cx="256" cy="256" r="24" fill="#10B981"/></svg>`;
-        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
+        const icon192 = createPngIconDataUrl(192);
+        const icon512 = createPngIconDataUrl(512);
+        const icons = [];
+        if (icon192) {
+          icons.push({ src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' });
+        }
+        if (icon512) {
+          icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' });
+        }
 
         const manifestData = {
           name: 'Daily Puzzles — Element Path & More',
           short_name: 'Daily Puzzles',
           description: 'Play Element Path, Order in the House, Anagram Staircase, and Tribonds.',
           start_url: './',
+          scope: './',
           display: 'standalone',
           background_color: '#FAF7F2',
           theme_color: '#F0EBE1',
-          icons: [
-            {
-              src: iconUrl,
-              sizes: 'any',
-              type: 'image/svg+xml',
-              purpose: 'any maskable'
-            }
-          ]
+          icons
         };
 
         const manifestBlob = new Blob([JSON.stringify(manifestData)], {
@@ -3277,9 +3391,21 @@
           manifestLink.setAttribute('href', manifestUrl);
         }
 
+        // iOS Safari doesn't fire beforeinstallprompt, so show an Add to Home Screen tip on iOS
+        const ua = window.navigator.userAgent || '';
+        const isIos = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        let dismissed = false;
+        try {
+          dismissed = sessionStorage.getItem('pwaBannerDismissed') === '1';
+        } catch (e) {}
+        if (isIos && !isStandalone && !dismissed) {
+          showPwaBanner('ios');
+        }
+
         if ('serviceWorker' in navigator && window.isSecureContext) {
           const swCode = `
-            const CACHE_NAME = 'daily-puzzles-pwa-v1';
+            const CACHE_NAME = 'daily-puzzles-pwa-v2';
             self.addEventListener('install', (event) => {
               event.waitUntil(
                 caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']))
