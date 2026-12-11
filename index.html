@@ -242,7 +242,12 @@
                 <h2 class="font-serif text-base sm:text-lg font-bold leading-tight">Clues</h2>
                 <p class="text-[11px] sm:text-xs text-inkMuted">Tap any category clue to highlight it on the grid.</p>
               </div>
-              <span id="line-budget-badge" class="sm:hidden shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">5 Lines Total</span>
+              <div class="sm:hidden w-full flex items-center justify-between gap-2">
+                <span id="line-budget-badge" class="shrink-0 font-mono text-xs px-3 py-1.5 rounded-lg bg-ink text-paper font-bold">5 Lines Total</span>
+                <button id="btn-clear-mobile" onclick="resetBoard()" class="shrink-0 py-1.5 px-3 rounded-lg border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark font-bold text-xs flex items-center justify-center shadow-tile transition-all">
+                  <span>Clear</span>
+                </button>
+              </div>
               <span id="line-budget-badge-desktop" class="hidden sm:inline-block shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">5 Lines Total</span>
             </div>
 
@@ -290,12 +295,12 @@
             </div>
           </div>
 
-          <div id="ep-action-toolbar" class="grid grid-cols-3 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div id="ep-action-toolbar" class="grid grid-cols-2 gap-2.5 sm:gap-3">
             <button type="button" onclick="toggleModal('rules-modal', true)" class="sm:hidden py-2.5 px-3 rounded-xl border-2 border-ink bg-ink hover:bg-slate-800 active:bg-slate-800 text-paper font-bold text-sm flex items-center justify-center shadow-tile transition-all">
               <span>Rules</span>
             </button>
 
-            <button id="btn-clear" onclick="resetBoard()" class="py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+            <button id="btn-clear" onclick="resetBoard()" class="hidden sm:flex py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark font-bold text-sm items-center justify-center shadow-tile transition-all">
               <span>Clear</span>
             </button>
 
@@ -1201,16 +1206,20 @@
       const checkLabel = document.getElementById('btn-check-label');
       const checkBtn = document.getElementById('btn-check');
       const clearBtn = document.getElementById('btn-clear');
+      const clearMobileBtn = document.getElementById('btn-clear-mobile');
 
       if (toolbar && checkLabel && checkBtn && clearBtn) {
         if (isSolved || isFailedOut) {
           clearBtn.classList.add('hidden');
+          if (clearMobileBtn) clearMobileBtn.classList.add('hidden');
           toolbar.className = 'grid grid-cols-2 sm:grid-cols-1 gap-2.5 sm:gap-3';
           checkLabel.textContent = 'View Answers';
           checkBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark active:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           clearBtn.classList.remove('hidden');
-          toolbar.className = 'grid grid-cols-3 sm:grid-cols-2 gap-2.5 sm:gap-3';
+          clearBtn.classList.add('hidden', 'sm:flex');
+          if (clearMobileBtn) clearMobileBtn.classList.remove('hidden');
+          toolbar.className = 'grid grid-cols-2 gap-2.5 sm:gap-3';
           checkLabel.textContent = 'Submit';
           checkBtn.className = 'w-full py-2.5 px-3 sm:px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
@@ -1476,10 +1485,10 @@
         ? `${linesDrawn} / ${requiredLines} Lines`
         : `${requiredLines} Lines Total`;
       const badgeClasses = lineMismatch
-        ? 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-rose-100 border border-rose-500 text-rose-900 font-bold'
+        ? 'shrink-0 font-mono text-xs px-3 py-1.5 rounded-lg bg-rose-100 border border-rose-500 text-rose-900 font-bold'
         : isSolved
-        ? 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-emerald-100 border border-emerald-500 text-emerald-900 font-bold'
-        : 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold';
+        ? 'shrink-0 font-mono text-xs px-3 py-1.5 rounded-lg bg-emerald-100 border border-emerald-500 text-emerald-900 font-bold'
+        : 'shrink-0 font-mono text-xs px-3 py-1.5 rounded-lg bg-ink text-paper font-bold';
 
       const budgetBadge = document.getElementById('line-budget-badge');
       if (budgetBadge) {
