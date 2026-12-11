@@ -60,7 +60,7 @@
 <body class="bg-paper text-ink h-[100dvh] flex flex-col overflow-hidden antialiased selection:bg-amber-200">
 
   <!-- Pinned Top Navigation Bar (Opaque with Safe-Area Top Inset) -->
-  <nav class="shrink-0 z-40 bg-white sm:bg-paperDark border-b border-rule pt-[calc(1.5rem+env(safe-area-inset-top))] sm:pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
+  <nav class="shrink-0 z-40 bg-white sm:bg-paperDark border-b border-rule pt-[calc(1rem+env(safe-area-inset-top))] sm:pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
       <!-- Mobile Dropdown Picker (<640px) -->
       <div class="relative flex-1 sm:hidden">
@@ -157,7 +157,7 @@
   </nav>
 
   <!-- Floating Bottom iOS Safari Add-to-Home-Screen Banner (Closer to Share Button) -->
-  <div id="ios-install-banner" class="hidden fixed inset-x-3 bottom-[calc(1.25rem+env(safe-area-inset-bottom))] z-50 pointer-events-none">
+  <div id="ios-install-banner" class="hidden fixed inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 pointer-events-none">
     <div class="max-w-md mx-auto pointer-events-auto bg-paper border-2 border-ink rounded-2xl shadow-card px-3.5 py-2.5 text-xs text-ink flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-7 h-7 rounded-lg bg-amber-300 border border-ink text-ink flex items-center justify-center shrink-0" aria-hidden="true">
@@ -266,7 +266,7 @@
 
     <!-- Pinned Bottom Dock: Guesses Left + Rules, Clear & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
         <div class="max-w-[400px] sm:max-w-none mx-auto space-y-2">
           <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
             <div class="flex items-center gap-2 font-semibold text-ink">
@@ -442,7 +442,7 @@
 
     <!-- Pinned Bottom Dock: Guesses Left + Rules & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
         <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
@@ -583,7 +583,7 @@
 
     <!-- Pinned Bottom Dock: Guesses Left + Rules & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
         <div class="flex items-center justify-between bg-white sm:bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
@@ -728,7 +728,7 @@
 
     <!-- Pinned Bottom Dock: Letter Tally Tray + Guesses Left + Rules & Submit -->
     <div id="tri-pinned-dock" class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] space-y-2">
         <!-- Letter Tally Card Container -->
         <aside id="tri-tally-tray" class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-3 shadow-none sm:shadow-card">
           <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-rule">
