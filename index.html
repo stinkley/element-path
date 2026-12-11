@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F0EBE1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Daily Puzzles" />
   <link id="pwa-manifest-link" rel="manifest" />
   <title>Daily Puzzles — Element Path, Order in the House, Anagram Staircase &amp; Tribonds</title>
@@ -149,7 +149,7 @@
   </nav>
 
   <!-- Floating Bottom iOS Safari Add-to-Home-Screen Banner (Closer to Share Button) -->
-  <div id="ios-install-banner" class="hidden fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 pointer-events-none">
+  <div id="ios-install-banner" class="hidden fixed inset-x-3 bottom-6 z-50 pointer-events-none">
     <div class="max-w-md mx-auto pointer-events-auto bg-paper border-2 border-ink rounded-2xl shadow-card px-3.5 py-2.5 text-xs text-ink flex items-center justify-between gap-2.5">
       <div class="flex items-center gap-2 min-w-0">
         <span class="w-7 h-7 rounded-lg bg-amber-300 border border-ink text-ink flex items-center justify-center shrink-0" aria-hidden="true">
@@ -244,7 +244,7 @@
 
     <!-- Pinned Bottom Dock: Guesses Left + Clear & Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
         <div class="max-w-[400px] mx-auto space-y-2">
           <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
             <div class="flex items-center gap-2 font-semibold text-ink">
@@ -328,7 +328,7 @@
         </div>
 
         <!-- Pinned Bottom Buttons -->
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-next-puzzle" onclick="nextPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -414,7 +414,7 @@
 
     <!-- Pinned Bottom Dock: Guesses Left + Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
         <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
@@ -473,7 +473,7 @@
           </div>
         </div>
 
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-order-next" onclick="nextOrderPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -547,7 +547,7 @@
 
     <!-- Pinned Bottom Dock: Guesses Left + Submit -->
     <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
         <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
@@ -606,7 +606,7 @@
           </div>
         </div>
 
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-stair-next" onclick="nextStairPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -684,7 +684,7 @@
 
     <!-- Pinned Bottom Dock: Letter Tally Tray + Guesses Left + Submit -->
     <div id="tri-pinned-dock" class="shrink-0 z-20 bg-paper border-t-2 border-ink">
-      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-6 space-y-2">
         <!-- Letter Tally Card Container -->
         <aside id="tri-tally-tray" class="bg-white border-2 border-ink rounded-2xl p-2.5 sm:p-3 shadow-card">
           <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-rule">
@@ -752,7 +752,7 @@
           </div>
         </div>
 
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-6 border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-tri-next" onclick="nextTribondPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
