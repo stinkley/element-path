@@ -55,6 +55,11 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Prevent double-tap zoom gestures on interactive tally controls */
+    #tri-tally-tray,
+    #tri-tally-grid {
+      touch-action: manipulation;
+    }
     /* Standalone PWA top and bottom edge padding: 24pt (24px) */
     @media (display-mode: standalone) {
       body.is-standalone-pwa .pwa-top-nav {
@@ -2785,15 +2790,9 @@
       const slot = triSlots[slotIdx];
       if (!slot || triSolvedRows[slot.rowIdx]) return;
 
-      if (slot.filled && slot.bankId !== null) {
-        const tile = triBank.find((t) => t.id === slot.bankId);
-        if (tile) tile.used = false;
-        slot.filled = '';
-        slot.bankId = null;
-        triWrongRows[slot.rowIdx] = false;
-      }
-
+      // Select the slot so tapping a letter chip or typing replaces its letter
       triActiveSlotIdx = slotIdx;
+      triWrongRows[slot.rowIdx] = false;
       clearTriFeedback();
       renderTribonds();
     }
@@ -3092,9 +3091,10 @@
         if (!isSolvedRow && !triCompleted && !triFailedOut) {
           const rowClearBtn = document.createElement('button');
           rowClearBtn.type = 'button';
+          rowClearBtn.setAttribute('aria-label', `Clear row ${rIdx + 1}`);
           rowClearBtn.onclick = () => clearTribondRow(rIdx);
-          rowClearBtn.className = 'shrink-0 px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-lg border border-ink bg-white hover:bg-paperDark active:bg-paperDark text-xs sm:text-[11px] font-bold text-ink transition-colors touch-manipulation';
-          rowClearBtn.textContent = 'Clear';
+          rowClearBtn.className = 'shrink-0 px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-lg border border-ink bg-white hover:bg-paperDark active:bg-paperDark text-xs sm:text-[11px] font-bold text-ink inline-flex items-center justify-center transition-colors touch-manipulation';
+          rowClearBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6V19C6 20.10457 6.89543 21 8 21H16C17.10457 21 18 20.10457 18 19V6M4 6H20M8 6V5C8 3.89543 8.89543 3 10 3H14C15.10457 3 16 3.89543 16 5V6M10 10V17M14 10V17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
           bottomBar.appendChild(rowClearBtn);
         }
 
