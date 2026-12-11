@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F0EBE1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -46,11 +46,11 @@
     }
   </style>
 </head>
-<body class="bg-paper text-ink min-h-screen overflow-y-scroll flex flex-col antialiased selection:bg-amber-200">
+<body class="bg-paper text-ink h-[100dvh] flex flex-col overflow-hidden antialiased selection:bg-amber-200">
 
-  <!-- Game Switcher Tabs (Pinned on Scroll) -->
-  <nav class="sticky top-0 z-40 bg-paperDark border-b border-rule">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2 flex items-center justify-between gap-2">
+  <!-- Pinned Top Navigation Bar (Opaque with Safe-Area Top Inset) -->
+  <nav class="shrink-0 z-40 bg-paperDark border-b border-rule pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 flex items-center justify-between gap-2">
       <!-- Mobile Dropdown Picker (<640px) -->
       <div class="relative flex-1 sm:hidden">
         <button
@@ -59,7 +59,7 @@
           onclick="toggleMobileGameMenu()"
           aria-expanded="false"
           aria-haspopup="listbox"
-          class="w-full px-3.5 py-2.5 rounded-xl border-2 border-ink bg-white text-ink text-sm font-bold flex items-center justify-between gap-2.5 transition-colors"
+          class="w-full px-3.5 py-2 rounded-xl border-2 border-ink bg-white text-ink text-sm font-bold flex items-center justify-between gap-2.5 transition-colors"
         >
           <span class="flex items-center gap-2.5 min-w-0">
             <span id="mobile-game-picker-icon" class="w-7 h-7 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
@@ -146,7 +146,7 @@
   </nav>
 
   <!-- iOS Safari Add-to-Home-Screen Tip -->
-  <div id="ios-install-banner" class="hidden bg-white border-b border-rule px-4 py-2 text-xs text-ink">
+  <div id="ios-install-banner" class="hidden shrink-0 bg-white border-b border-rule px-4 py-2 text-xs text-ink">
     <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
       <span>Install Daily Puzzles: tap <strong>Share</strong> then <strong>Add to Home Screen</strong>.</span>
       <button type="button" onclick="dismissIosBanner()" class="px-2 py-0.5 rounded border border-ink font-bold bg-paperDark">✕</button>
@@ -156,10 +156,10 @@
   <!-- ========================================================= -->
   <!-- GAME 1: ELEMENT PATH                                      -->
   <!-- ========================================================= -->
-  <div id="view-game-element" class="flex-1 flex flex-col">
+  <div id="view-game-element" class="flex-1 min-h-0 flex flex-col">
 
-    <!-- Newspaper Masthead Header -->
-    <header class="border-b-2 border-ink bg-paper sticky top-[54px] sm:top-[49px] z-30">
+    <!-- Pinned Sub-Header -->
+    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
       <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
@@ -189,71 +189,75 @@
       </div>
     </header>
 
-    <!-- Game 1 View: Element Path -->
-    <main id="game-view-element-path" class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+    <!-- Scrollable Middle Workspace: Element Path -->
+    <main id="game-view-element-path" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
 
-      <!-- Left Column: Clues & Quotas -->
-      <section class="lg:col-span-5 space-y-4">
-        <!-- Quota Card -->
-        <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card">
-          <div class="border-b border-rule pb-2.5 mb-3 flex items-center justify-between gap-2">
-            <div>
-              <h2 class="font-serif text-lg font-bold leading-tight">Clues</h2>
-              <p class="text-xs text-inkMuted">Tap any category clue to highlight it on the grid.</p>
+        <!-- Left Column: Clues & Quotas -->
+        <section class="lg:col-span-5 space-y-4">
+          <!-- Quota Card -->
+          <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card">
+            <div class="border-b border-rule pb-2.5 mb-3 flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-serif text-lg font-bold leading-tight">Clues</h2>
+                <p class="text-xs text-inkMuted">Tap any category clue to highlight it on the grid.</p>
+              </div>
+              <span id="line-budget-badge" class="shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">5 Lines Total</span>
             </div>
-            <span id="line-budget-badge" class="shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">8 Lines Total</span>
+
+            <!-- Category Clues (1 Avoid + 2 Include Counts — Tappable to Highlight) -->
+            <div id="quota-list" class="space-y-2"></div>
+
+            <!-- Element Riddles / Required Waypoint Clues (2 Knowledge Clues) -->
+            <div id="element-clues-box" class="hidden mt-3 pt-3 border-t border-dashed border-rule">
+              <div id="element-clues-list" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Non-Clue Check Error Notice (Bottom of Clue Box) -->
+            <div id="clue-error-notice" class="hidden mt-3 pt-2.5 border-t border-rose-200">
+              <div id="clue-error-text" class="px-3 py-2 rounded-xl border border-rose-500 bg-rose-50 text-xs font-medium text-rose-950 leading-snug"></div>
+            </div>
           </div>
+        </section>
 
-          <!-- Category Clues (1 Avoid + 2 Include Counts — Tappable to Highlight) -->
-          <div id="quota-list" class="space-y-2"></div>
-
-          <!-- Element Riddles / Required Waypoint Clues (2 Knowledge Clues) -->
-          <div id="element-clues-box" class="hidden mt-3 pt-3 border-t border-dashed border-rule">
-            <div id="element-clues-list" class="space-y-1.5"></div>
+        <!-- Right Column: Interactive Grid Board -->
+        <section class="lg:col-span-7 flex flex-col items-center">
+          <div class="w-full max-w-[400px] bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card select-none">
+            <div class="relative">
+              <div id="board-rows" class="space-y-1.5 sm:space-y-2"></div>
+              <svg id="path-svg" viewBox="0 0 500 500" class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none"></svg>
+            </div>
           </div>
-
-          <!-- Non-Clue Check Error Notice (Bottom of Clue Box) -->
-          <div id="clue-error-notice" class="hidden mt-3 pt-2.5 border-t border-rose-200">
-            <div id="clue-error-text" class="px-3 py-2 rounded-xl border border-rose-500 bg-rose-50 text-xs font-medium text-rose-950 leading-snug"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Right Column: Interactive Grid Board & Controls -->
-      <section class="lg:col-span-7 flex flex-col items-center">
-
-        <!-- Board Container -->
-        <div class="w-full max-w-[400px] bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card select-none">
-          <!-- 5x5 Element Grid + SVG Path Overlay -->
-          <div class="relative">
-            <div id="board-rows" class="space-y-1.5 sm:space-y-2"></div>
-            <svg id="path-svg" viewBox="0 0 500 500" class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none"></svg>
-          </div>
-        </div>
-
-        <!-- Guesses Remaining Bar (Above Clear & Check Row) -->
-        <div class="w-full max-w-[400px] mt-3.5 flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-2 text-xs">
-          <div class="flex items-center gap-2 font-semibold text-ink">
-            <span>Guesses Left:</span>
-            <span id="guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold">● ● ●</span>
-          </div>
-          <div id="puzzle-diff-label" class="font-semibold text-inkMuted">
-            Puzzle 1 of 3
-          </div>
-        </div>
-
-        <!-- Action Toolbar -->
-        <div id="ep-action-toolbar" class="w-full max-w-[400px] mt-2.5 grid grid-cols-2 gap-3">
-          <button id="btn-clear" onclick="resetBoard()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark font-semibold text-xs sm:text-sm flex items-center justify-center transition-all">
-            <span>Clear</span>
-          </button>
-
-          <button id="btn-check" onclick="verifySolution()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all">
-            <span id="btn-check-label">Submit</span>
-          </button>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
+
+    <!-- Pinned Bottom Dock: Guesses Left + Clear & Submit -->
+    <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
+      <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+        <div class="max-w-[400px] mx-auto space-y-2">
+          <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+            <div class="flex items-center gap-2 font-semibold text-ink">
+              <span>Guesses Left:</span>
+              <span id="guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold">● ● ●</span>
+            </div>
+            <div id="puzzle-diff-label" class="font-semibold text-inkMuted">
+              Puzzle 1 of 3
+            </div>
+          </div>
+
+          <div id="ep-action-toolbar" class="grid grid-cols-2 gap-3">
+            <button id="btn-clear" onclick="resetBoard()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark font-semibold text-xs sm:text-sm flex items-center justify-center transition-all">
+              <span>Clear</span>
+            </button>
+
+            <button id="btn-check" onclick="verifySolution()" class="py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all">
+              <span id="btn-check-label">Submit</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- How to Play Modal -->
     <div id="rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
@@ -269,7 +273,7 @@
         <div class="space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
           <p><strong>1. Connect Start to Finish:</strong> Draw a single continuous path between the two dark inverted tiles using orthogonal steps (<strong>Up, Down, Left, Right</strong> — no diagonals). Your path can loop up or left as long as it never crosses itself.</p>
           <p><strong>2. Ongoing Step Rule:</strong> Every step along your path must move to a strictly <strong>higher Atomic Number (Z)</strong> than the previous element.</p>
-          <p><strong>3. Hit the Exact Line Total:</strong> A continuous straight horizontal or vertical run counts as <strong>1 line</strong>—every 90° turn starts a new line. Match the exact line total shown above the grid.</p>
+          <p><strong>3. Hit the Exact Line Total:</strong> A continuous straight horizontal or vertical run counts as <strong>1 line</strong>—every 90° turn starts a new line. Match the exact line total shown above the clues.</p>
           <p><strong>4. Solve in 3 Guesses (No Time Limit):</strong> Each puzzle gives <strong>1 category to avoid</strong>, <strong>2 category counts to include</strong>, and <strong>2 knowledge clues</strong> that must lie along your path. Take your time—you get <strong>3 guesses</strong> per puzzle when pressing <strong>Submit</strong>.</p>
         </div>
         <button onclick="toggleModal('rules-modal', false)" class="mt-5 w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
@@ -306,7 +310,7 @@
             </div>
           </div>
 
-          <!-- Knowledge Clue Learning Moment Reveal (Shown on Win & Out of Guesses) -->
+          <!-- Knowledge Clue Learning Moment Reveal -->
           <div id="win-clues-reveal" class="hidden bg-white border border-rule rounded-xl p-3 text-left mb-2">
             <div class="text-[10px] uppercase font-bold tracking-wider text-inkMuted mb-2">Knowledge Clue Answers</div>
             <div id="win-clues-list" class="space-y-2"></div>
@@ -314,7 +318,7 @@
         </div>
 
         <!-- Pinned Bottom Buttons -->
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-next-puzzle" onclick="nextPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -333,10 +337,10 @@
   <!-- ========================================================= -->
   <!-- GAME 2: ORDER IN THE HOUSE                                -->
   <!-- ========================================================= -->
-  <div id="view-game-order" class="hidden flex-1 flex flex-col">
+  <div id="view-game-order" class="hidden flex-1 min-h-0 flex flex-col">
 
-    <!-- Masthead Header -->
-    <header class="border-b-2 border-ink bg-paper sticky top-[54px] sm:top-[49px] z-30">
+    <!-- Pinned Sub-Header -->
+    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
       <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
@@ -366,53 +370,56 @@
       </div>
     </header>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-2xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7 space-y-4">
+    <!-- Scrollable Middle Workspace: Order in the House -->
+    <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div class="max-w-2xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 space-y-4">
+        <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
+          <div class="border-b border-rule pb-3 mb-3">
+            <span id="order-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">World &amp; Science Milestones</span>
+            <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">Oldest to Most Recent</h2>
+          </div>
 
-      <!-- Card Container -->
-      <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
-        <div class="border-b border-rule pb-3 mb-3">
-          <span id="order-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">World &amp; Science Milestones</span>
-          <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">Oldest to Most Recent</h2>
-        </div>
+          <!-- Top Direction Marker -->
+          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-inkMuted mb-2 px-1">
+            <span>↑ Oldest</span>
+            <span>Use arrows to reorder</span>
+          </div>
 
-        <!-- Top Direction Marker -->
-        <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-inkMuted mb-2 px-1">
-          <span>↑ Oldest</span>
-          <span>Use arrows to reorder</span>
-        </div>
+          <!-- 5 Reorderable Event Rows -->
+          <div id="order-list" class="space-y-2"></div>
 
-        <!-- 5 Reorderable Event Rows -->
-        <div id="order-list" class="space-y-2"></div>
+          <!-- Bottom Direction Marker -->
+          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-inkMuted mt-2 px-1">
+            <span>↓ Most recent</span>
+          </div>
 
-        <!-- Bottom Direction Marker -->
-        <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-inkMuted mt-2 px-1">
-          <span>↓ Most recent</span>
-        </div>
-
-        <!-- Attempt History Strip (Secret Mastermind Counts) -->
-        <div id="order-history-box" class="hidden mt-4 pt-3 border-t border-dashed border-rule">
-          <div class="text-[10px] font-mono uppercase tracking-wider text-inkMuted font-bold mb-2">Previous Guesses</div>
-          <div id="order-history-list" class="space-y-1.5"></div>
-        </div>
-      </div>
-
-      <!-- Guesses Remaining Bar -->
-      <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-2 text-xs">
-        <div class="flex items-center gap-2 font-semibold text-ink">
-          <span>Guesses Left:</span>
-          <span id="order-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold"></span>
-        </div>
-        <div id="order-progress-label" class="font-semibold text-inkMuted">
-          Puzzle 1 of 3
+          <!-- Attempt History Strip -->
+          <div id="order-history-box" class="hidden mt-4 pt-3 border-t border-dashed border-rule">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-inkMuted font-bold mb-2">Previous Guesses</div>
+            <div id="order-history-list" class="space-y-1.5"></div>
+          </div>
         </div>
       </div>
-
-      <!-- Submit Button -->
-      <button id="btn-order-submit" onclick="submitOrderGuess()" class="w-full py-3 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
-        <span id="btn-order-submit-label">Submit</span>
-      </button>
     </main>
+
+    <!-- Pinned Bottom Dock: Guesses Left + Submit -->
+    <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
+      <div class="max-w-2xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+        <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+          <div class="flex items-center gap-2 font-semibold text-ink">
+            <span>Guesses Left:</span>
+            <span id="order-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold"></span>
+          </div>
+          <div id="order-progress-label" class="font-semibold text-inkMuted">
+            Puzzle 1 of 3
+          </div>
+        </div>
+
+        <button id="btn-order-submit" onclick="submitOrderGuess()" class="w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all">
+          <span id="btn-order-submit-label">Submit</span>
+        </button>
+      </div>
+    </div>
 
     <!-- How to Play Modal -->
     <div id="order-rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
@@ -436,10 +443,9 @@
       </div>
     </div>
 
-    <!-- End-of-Puzzle Review Modal (Reveals True Chronological Order & Years) -->
+    <!-- End-of-Puzzle Review Modal -->
     <div id="order-end-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
       <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
-        <!-- Pinned Header -->
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="order-end-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -450,17 +456,14 @@
           <p id="order-end-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">All 5 events placed in true chronological order.</p>
         </div>
 
-        <!-- Scrollable Middle Body -->
         <div class="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-2">
-          <!-- True Chronological Timeline Reveal -->
           <div class="bg-white border border-rule rounded-xl p-3 text-left mb-2">
             <div class="text-[10px] uppercase font-bold tracking-wider text-inkMuted mb-2">True Timeline (Oldest → Most Recent)</div>
             <div id="order-reveal-list" class="space-y-2"></div>
           </div>
         </div>
 
-        <!-- Pinned Bottom Buttons -->
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-order-next" onclick="nextOrderPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -479,10 +482,10 @@
   <!-- ========================================================= -->
   <!-- GAME 3: ANAGRAM STAIRCASE                                 -->
   <!-- ========================================================= -->
-  <div id="view-game-staircase" class="hidden flex-1 flex flex-col">
+  <div id="view-game-staircase" class="hidden flex-1 min-h-0 flex flex-col">
 
-    <!-- Masthead Header -->
-    <header class="border-b-2 border-ink bg-paper sticky top-[54px] sm:top-[49px] z-30">
+    <!-- Pinned Sub-Header -->
+    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
       <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
@@ -512,43 +515,44 @@
       </div>
     </header>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-3xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7 space-y-4">
-
-      <!-- Staircase Card -->
-      <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
-        <div class="border-b border-rule pb-3 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span id="stair-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">Classic 9-Step Climb</span>
-            <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">1 to 9 Letters</h2>
+    <!-- Scrollable Middle Workspace: Anagram Staircase -->
+    <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div class="max-w-3xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 space-y-4">
+        <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
+          <div class="border-b border-rule pb-3 mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="stair-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">Classic 9-Step Climb</span>
+              <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">1 to 9 Letters</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="stair-solved-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-paperDark border border-rule text-ink">0 / 9 Steps</span>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="stair-solved-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-paperDark border border-rule text-ink">0 / 9 Steps</span>
-          </div>
-        </div>
 
-        <!-- 9-Step Staircase Rows -->
-        <div id="stair-steps-list" class="space-y-2"></div>
-      </div>
-
-      <!-- Progress Bar -->
-      <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-2 text-xs">
-        <div class="flex items-center gap-2 font-semibold text-ink">
-          <span>Guesses Left:</span>
-          <span id="stair-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold">● ● ●</span>
-        </div>
-        <div id="stair-progress-label" class="font-semibold text-inkMuted">
-          Puzzle 1 of 3
+          <!-- 9-Step Staircase Rows -->
+          <div id="stair-steps-list" class="space-y-2"></div>
         </div>
       </div>
+    </main>
 
-      <!-- Action Toolbar -->
-      <div id="stair-action-toolbar" class="grid grid-cols-1">
+    <!-- Pinned Bottom Dock: Guesses Left + Submit -->
+    <div class="shrink-0 z-20 bg-paper border-t-2 border-ink">
+      <div class="max-w-3xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+        <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
+          <div class="flex items-center gap-2 font-semibold text-ink">
+            <span>Guesses Left:</span>
+            <span id="stair-guesses-dots" class="inline-flex items-center gap-1 font-mono font-bold">● ● ●</span>
+          </div>
+          <div id="stair-progress-label" class="font-semibold text-inkMuted">
+            Puzzle 1 of 3
+          </div>
+        </div>
+
         <button id="btn-stair-submit" type="button" onclick="checkAllStairSteps()" class="w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all">
           <span id="btn-stair-submit-label">Submit</span>
         </button>
       </div>
-    </main>
+    </div>
 
     <!-- How to Play Modal -->
     <div id="stair-rules-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
@@ -564,7 +568,7 @@
         <div class="space-y-3 text-xs sm:text-sm text-ink leading-relaxed">
           <p><strong>1. Climb 1 to 9 Letters:</strong> Step 1 starts with a <strong>1-letter</strong> answer, Step 2 has <strong>2 letters</strong>, and so on up to <strong>9 letters</strong>.</p>
           <p><strong>2. Anagram + 1 New Letter:</strong> Every step uses <strong>all the letters from the previous step</strong> (rearranged in any order) plus <strong>1 brand-new letter</strong>.</p>
-          <p><strong>3. Solve in 3 Guesses:</strong> Type into any step box and press <strong>Enter</strong> or <strong>Submit</strong>. Correct words lock in and highlight the new letter added; wrong answers cost 1 of your <strong>3 guesses</strong>.</p>
+          <p><strong>3. Solve in 3 Guesses:</strong> Type into any step box and press <strong>Enter</strong> to jump to the next step, or press <strong>Submit</strong> to check your staircase. Correct words lock in and highlight the new letter added; wrong or incomplete rows highlight in red and cost 1 of your <strong>3 guesses</strong>.</p>
         </div>
         <button onclick="toggleModal('stair-rules-modal', false)" class="mt-5 w-full py-2.5 rounded-xl border-2 border-ink bg-ink text-paper font-bold text-sm hover:bg-slate-800 transition-colors">
           Got It — Start Climbing
@@ -575,7 +579,6 @@
     <!-- End-of-Puzzle Modal -->
     <div id="stair-end-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
       <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
-        <!-- Pinned Header -->
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="stair-end-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -586,7 +589,6 @@
           <p id="stair-end-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">Every step unscrambled from 1 to 9 letters.</p>
         </div>
 
-        <!-- Scrollable Middle Body -->
         <div class="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-2">
           <div class="bg-white border border-rule rounded-xl p-3 text-left mb-2">
             <div class="text-[10px] uppercase font-bold tracking-wider text-inkMuted mb-2">Complete Staircase</div>
@@ -594,8 +596,7 @@
           </div>
         </div>
 
-        <!-- Pinned Bottom Buttons -->
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-stair-next" onclick="nextStairPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -614,10 +615,10 @@
   <!-- ========================================================= -->
   <!-- GAME 4: TRIBONDS                                          -->
   <!-- ========================================================= -->
-  <div id="view-game-tribonds" class="hidden flex-1 flex flex-col">
+  <div id="view-game-tribonds" class="hidden flex-1 min-h-0 flex flex-col">
 
-    <!-- Masthead Header -->
-    <header class="border-b-2 border-ink bg-paper sticky top-[54px] sm:top-[49px] z-30">
+    <!-- Pinned Sub-Header -->
+    <header class="shrink-0 border-b-2 border-ink bg-paper z-30">
       <div class="max-w-5xl mx-auto px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div class="hidden sm:flex items-center gap-3">
           <div class="w-9 h-9 rounded-lg bg-ink text-paper flex items-center justify-center shrink-0" aria-hidden="true">
@@ -650,39 +651,39 @@
       </div>
     </header>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-7 space-y-4">
-
-      <!-- 4 Tribond Rows -->
-      <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
-        <div class="border-b border-rule pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span id="tri-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">Everyday Connections</span>
-            <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">What Do These Three Share?</h2>
+    <!-- Scrollable Middle Workspace: Tribonds -->
+    <main class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+      <div class="max-w-4xl w-full mx-auto px-3 sm:px-4 pt-4 sm:pt-7 pb-6 space-y-4">
+        <div class="bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-5 shadow-none sm:shadow-card">
+          <div class="border-b border-rule pb-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span id="tri-theme-tag" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-paperDark border border-rule text-inkMuted font-bold">Everyday Connections</span>
+              <h2 class="font-serif text-lg sm:text-xl font-bold leading-tight mt-1">What Do These Three Share?</h2>
+            </div>
+            <span id="tri-solved-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-paperDark border border-rule text-ink">0 / 4 Solved</span>
           </div>
-          <span id="tri-solved-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-paperDark border border-rule text-ink">0 / 4 Solved</span>
+
+          <!-- Feedback Banner -->
+          <div id="tri-feedback" class="hidden mb-3 px-3 py-2 rounded-xl border text-xs font-medium leading-snug"></div>
+
+          <!-- 4 Triplet Rows -->
+          <div id="tri-rows-list" class="space-y-2.5"></div>
         </div>
-
-        <!-- Feedback Banner -->
-        <div id="tri-feedback" class="hidden mb-3 px-3 py-2 rounded-xl border text-xs font-medium leading-snug"></div>
-
-        <!-- 4 Triplet Rows -->
-        <div id="tri-rows-list" class="space-y-2.5"></div>
       </div>
-
-      <!-- Letter Tally Card Container -->
-      <aside id="tri-tally-tray" class="bg-white border-2 border-ink rounded-2xl p-3.5 sm:p-4 shadow-card">
-        <div class="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-rule">
-          <span class="text-xs font-mono uppercase tracking-wider font-bold text-ink">Letter Tally</span>
-          <span id="tri-tally-remaining" class="text-[11px] font-mono font-semibold text-inkMuted"></span>
-        </div>
-        <div id="tri-tally-grid" class="flex flex-wrap items-center gap-2"></div>
-      </aside>
     </main>
 
-    <!-- Pinned Action Dock (Guesses + Submit) at Bottom -->
-    <div id="tri-pinned-dock" class="sticky bottom-0 z-20 bg-paper/95 backdrop-blur-xs border-t-2 border-ink">
-      <div class="max-w-4xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
+    <!-- Pinned Bottom Dock: Letter Tally Tray + Guesses Left + Submit -->
+    <div id="tri-pinned-dock" class="shrink-0 z-20 bg-paper border-t-2 border-ink">
+      <div class="max-w-4xl mx-auto px-3 sm:px-4 pt-2.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2">
+        <!-- Letter Tally Card Container -->
+        <aside id="tri-tally-tray" class="bg-white border-2 border-ink rounded-2xl p-2.5 sm:p-3 shadow-card">
+          <div class="flex items-center justify-between gap-2 pb-1.5 mb-2 border-b border-rule">
+            <span class="text-[11px] font-mono uppercase tracking-wider font-bold text-ink">Letter Tally</span>
+            <span id="tri-tally-remaining" class="text-[11px] font-mono font-semibold text-inkMuted"></span>
+          </div>
+          <div id="tri-tally-grid" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5"></div>
+        </aside>
+
         <div class="flex items-center justify-between bg-paperDark border border-rule rounded-xl px-3.5 py-1.5 text-xs">
           <div class="flex items-center gap-2 font-semibold text-ink">
             <span>Guesses Left:</span>
@@ -724,7 +725,6 @@
     <!-- End-of-Puzzle Modal -->
     <div id="tri-end-modal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-xs overscroll-contain flex items-center justify-center p-4">
       <div class="bg-paper border-2 border-ink rounded-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden shadow-card text-center">
-        <!-- Pinned Header -->
         <div class="p-5 sm:px-6 sm:pt-6 pb-3 shrink-0">
           <div id="tri-end-icon" class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-400 border-2 border-ink text-ink mb-3">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -735,7 +735,6 @@
           <p id="tri-end-subtitle" class="text-xs sm:text-sm text-inkMuted mt-1">Every triplet decoded.</p>
         </div>
 
-        <!-- Scrollable Middle Body -->
         <div class="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-6 py-2">
           <div class="bg-white border border-rule rounded-xl p-3 text-left mb-2">
             <div class="text-[10px] uppercase font-bold tracking-wider text-inkMuted mb-2">Complete Tribonds</div>
@@ -743,8 +742,7 @@
           </div>
         </div>
 
-        <!-- Pinned Bottom Buttons -->
-        <div class="p-5 sm:px-6 sm:pb-6 pt-3 border-t border-rule bg-paper shrink-0 flex gap-2">
+        <div class="p-5 sm:px-6 sm:pb-6 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-rule bg-paper shrink-0 flex gap-2">
           <button id="btn-tri-next" onclick="nextTribondPuzzle()" class="flex-1 py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors">
             <span>Next</span>
             <svg width="24" height="24" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -848,25 +846,19 @@
     }
 
     /**
-     * Ongoing Global Step Rule Applied to Every Puzzle
-     */
-    const GLOBAL_STEP_RULE = 'Every step must move to a strictly HIGHER Atomic Number (Z).';
-
-    /**
-     * Element Category Metadata & Visual Styling
+     * =========================================================
+     * GAME 1: ELEMENT PATH (DATA & LOGIC)
+     * =========================================================
      */
     const CATEGORIES = {
-      alkali: { label: 'Alkali Metal', dot: 'bg-rose-400', chipBg: 'bg-rose-100 border-rose-400 text-rose-950', emoji: '🟥' },
-      transition: { label: 'Transition Metal', dot: 'bg-orange-400', chipBg: 'bg-orange-100 border-orange-400 text-orange-950', emoji: '🟧' },
-      metalloid: { label: 'Metalloid', dot: 'bg-teal-400', chipBg: 'bg-teal-100 border-teal-400 text-teal-950', emoji: '🟩' },
-      nonmetal: { label: 'Reactive Nonmetal', dot: 'bg-sky-400', chipBg: 'bg-sky-100 border-sky-400 text-sky-950', emoji: '🟦' },
-      noble: { label: 'Noble Gas', dot: 'bg-purple-400', chipBg: 'bg-purple-100 border-purple-400 text-purple-950', emoji: '🟪' },
-      halogen: { label: 'Halogen (Hazard)', dot: 'bg-amber-400', chipBg: 'bg-amber-100 border-amber-500 text-amber-950', emoji: '🟨' }
+      alkali: { label: 'Alkali Metal', dot: 'bg-rose-400', chipBg: 'bg-rose-100 border-rose-400 text-rose-950' },
+      transition: { label: 'Transition Metal', dot: 'bg-orange-400', chipBg: 'bg-orange-100 border-orange-400 text-orange-950' },
+      metalloid: { label: 'Metalloid', dot: 'bg-teal-400', chipBg: 'bg-teal-100 border-teal-400 text-teal-950' },
+      nonmetal: { label: 'Reactive Nonmetal', dot: 'bg-sky-400', chipBg: 'bg-sky-100 border-sky-400 text-sky-950' },
+      noble: { label: 'Noble Gas', dot: 'bg-purple-400', chipBg: 'bg-purple-100 border-purple-400 text-purple-950' },
+      halogen: { label: 'Halogen (Hazard)', dot: 'bg-amber-400', chipBg: 'bg-amber-100 border-amber-500 text-amber-950' }
     };
 
-    /**
-     * Hand-Crafted Daily Puzzles (5x5 Sub-Grids with Verified Deductive Solutions)
-     */
     const PUZZLES = [
       {
         id: 'daily-1',
@@ -1032,9 +1024,6 @@
       }
     ];
 
-    /**
-     * Application State
-     */
     const MAX_GUESSES = 3;
     let currentPuzzleIndex = 0;
     let path = [];
@@ -1045,9 +1034,6 @@
     let hasChecked = false;
     let checkCount = 0;
 
-    /**
-     * Initialize or Switch Puzzle
-     */
     function loadPuzzle(index) {
       currentPuzzleIndex = index;
       const puzzle = PUZZLES[index];
@@ -1059,9 +1045,6 @@
       hasChecked = false;
       checkCount = 0;
 
-      // Update switcher buttons & progress label
-      const badgeEl = document.getElementById('puzzle-badge');
-      if (badgeEl) badgeEl.textContent = puzzle.badge;
       document.getElementById('puzzle-diff-label').textContent = `Puzzle ${index + 1} of ${PUZZLES.length}`;
 
       PUZZLES.forEach((_, idx) => {
@@ -1090,9 +1073,6 @@
       }
     }
 
-    /**
-     * Update Guess Counter UI
-     */
     function updateGuessUI() {
       const remaining = Math.max(0, MAX_GUESSES - checkCount);
       const dotsEl = document.getElementById('guesses-dots');
@@ -1116,23 +1096,18 @@
       if (toolbar && checkLabel && checkBtn && clearBtn) {
         if (isSolved || isFailedOut) {
           clearBtn.classList.add('hidden');
-          toolbar.className = 'w-full max-w-[400px] mt-2.5 grid grid-cols-1';
-
+          toolbar.className = 'grid grid-cols-1';
           checkLabel.textContent = 'View Answers';
           checkBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           clearBtn.classList.remove('hidden');
-          toolbar.className = 'w-full max-w-[400px] mt-2.5 grid grid-cols-2 gap-3';
-
+          toolbar.className = 'grid grid-cols-2 gap-3';
           checkLabel.textContent = 'Submit';
           checkBtn.className = 'py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-xs sm:text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
 
-    /**
-     * Clue-Box Error Helper (for non-clue validation errors)
-     */
     function setClueError(msg) {
       const box = document.getElementById('clue-error-notice');
       const text = document.getElementById('clue-error-text');
@@ -1147,9 +1122,6 @@
       if (box) box.classList.add('hidden');
     }
 
-    /**
-     * Render 5x5 Grid DOM
-     */
     function renderBoardGrid() {
       const puzzle = PUZZLES[currentPuzzleIndex];
       const boardRowsEl = document.getElementById('board-rows');
@@ -1207,16 +1179,12 @@
       }
     });
 
-    /**
-     * Pointer / Touch Grid Interactions
-     */
     function handleCellPointerDown(e, r, c) {
       e.preventDefault();
       if (isSolved || isFailedOut) return;
 
       const existingIdx = path.findIndex(([pr, pc]) => pr === r && pc === c);
 
-      // Tapping any already-visited tile trims the path back to that tile
       if (existingIdx !== -1) {
         if (existingIdx < path.length - 1) {
           path = path.slice(0, existingIdx + 1);
@@ -1235,7 +1203,6 @@
     function handleCellPointerEnter(r, c) {
       if (!isDragging || isSolved || isFailedOut) return;
 
-      // Support smooth drag-backtracking onto previous cell
       if (path.length >= 2) {
         const [prevR, prevC] = path[path.length - 2];
         if (prevR === r && prevC === c) {
@@ -1253,7 +1220,6 @@
     function attemptStep(r, c) {
       const [headR, headC] = path[path.length - 1];
 
-      // Must be in the same row or same column (strictly orthogonal line)
       if (r !== headR && c !== headC) return;
       if (r === headR && c === headC) return;
 
@@ -1261,12 +1227,10 @@
       const stepC = Math.sign(c - headC);
       const steps = Math.max(Math.abs(r - headR), Math.abs(c - headC));
 
-      // Build the straight-line segment of cells from the current head to (r, c)
       const segment = [];
       for (let i = 1; i <= steps; i++) {
         const nextR = headR + stepR * i;
         const nextC = headC + stepC * i;
-        // Stop if this straight line would cross an already-visited cell
         if (path.some(([pr, pc]) => pr === nextR && pc === nextC)) return;
         segment.push([nextR, nextC]);
       }
@@ -1292,9 +1256,6 @@
       updateAll();
     }
 
-    /**
-     * Count Continuous Straight Horizontal/Vertical Lines in the Current Path
-     */
     function countStraightLines(pathCoords) {
       if (pathCoords.length <= 1) return 0;
       let lines = 0;
@@ -1311,9 +1272,6 @@
       return lines;
     }
 
-    /**
-     * Recalculate Counts and Refresh UI
-     */
     function updateAll() {
       const puzzle = PUZZLES[currentPuzzleIndex];
       const showFeedback = hasChecked || isSolved;
@@ -1330,7 +1288,6 @@
       const requiredLines = puzzle.totalLines;
       const linesDrawn = countStraightLines(path);
 
-      // Update Total Line Budget Badge inside Instructions Banner
       const budgetBadge = document.getElementById('line-budget-badge');
       if (budgetBadge) {
         const lineMismatch = showFeedback && linesDrawn !== requiredLines;
@@ -1344,7 +1301,6 @@
           : 'shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold';
       }
 
-      // Render 3 Category Clues (1 Avoid + 2 Include Counts — Tappable to Highlight)
       const quotaListEl = document.getElementById('quota-list');
       if (quotaListEl) {
         quotaListEl.innerHTML = '';
@@ -1391,7 +1347,6 @@
         });
       }
 
-      // Render 2 Knowledge Clues ("Must lie on path")
       const cluesBox = document.getElementById('element-clues-box');
       const cluesList = document.getElementById('element-clues-list');
       if (cluesBox && cluesList) {
@@ -1423,14 +1378,12 @@
           cluesBox.classList.add('hidden');
         }
       }
+
       updateGuessUI();
       updateBoardCells();
       drawPathSVG();
     }
 
-    /**
-     * Update Tile Visual States (Visited, Head, Category Spotlight)
-     */
     function updateBoardCells() {
       const puzzle = PUZZLES[currentPuzzleIndex];
       const visitedSet = new Set(path.map(([r, c]) => `${r},${c}`));
@@ -1479,9 +1432,6 @@
       }
     }
 
-    /**
-     * Draw Orthogonal Path Connectors on SVG Overlay
-     */
     function drawPathSVG() {
       const svg = document.getElementById('path-svg');
       if (!svg) return;
@@ -1528,9 +1478,6 @@
       });
     }
 
-    /**
-     * Full Solution Verification (3 Guesses Maximum)
-     */
     function verifySolution() {
       if (isSolved || isFailedOut) {
         toggleModal('win-modal', true);
@@ -1558,7 +1505,6 @@
         (clue) => !visitedSymbols.has(clue.symbol)
       );
 
-      // Check ongoing ascending atomic number rule
       let ascendingBrokenAt = null;
       for (let i = 1; i < path.length; i++) {
         const [pr, pc] = path[i - 1];
@@ -1601,15 +1547,11 @@
         return;
       }
 
-      // Solved!
       isSolved = true;
       updateAll();
       openEndModal(true);
     }
 
-    /**
-     * End-of-Puzzle Modal (Victory or Out of Guesses)
-     */
     function openEndModal(won) {
       const puzzle = PUZZLES[currentPuzzleIndex];
       const requiredLines = puzzle.totalLines;
@@ -1632,7 +1574,6 @@
       document.getElementById('win-lines').textContent = `${drawnLines} / ${requiredLines}`;
       document.getElementById('win-checks').textContent = `${checkCount} / ${MAX_GUESSES}`;
 
-      // Populate Knowledge Clues Answers on Both Win & Out of Guesses
       const revealBox = document.getElementById('win-clues-reveal');
       const revealList = document.getElementById('win-clues-list');
       if (revealBox && revealList) {
@@ -1673,26 +1614,11 @@
     function toggleModal(id, show) {
       const el = document.getElementById(id);
       if (el) el.classList.toggle('hidden', !show);
-
-      // Lock background scrolling whenever any modal is visible (desktop & mobile)
-      const rulesOpen = !document.getElementById('rules-modal')?.classList.contains('hidden');
-      const winOpen = !document.getElementById('win-modal')?.classList.contains('hidden');
-      const orderRulesOpen = !document.getElementById('order-rules-modal')?.classList.contains('hidden');
-      const orderEndOpen = !document.getElementById('order-end-modal')?.classList.contains('hidden');
-      const stairRulesOpen = !document.getElementById('stair-rules-modal')?.classList.contains('hidden');
-      const stairEndOpen = !document.getElementById('stair-end-modal')?.classList.contains('hidden');
-      const triRulesOpen = !document.getElementById('tri-rules-modal')?.classList.contains('hidden');
-      const triEndOpen = !document.getElementById('tri-end-modal')?.classList.contains('hidden');
-      const anyOpen = rulesOpen || winOpen || orderRulesOpen || orderEndOpen || stairRulesOpen || stairEndOpen || triRulesOpen || triEndOpen;
-
-      document.documentElement.classList.toggle('overflow-hidden', anyOpen);
-      document.body.classList.toggle('overflow-hidden', anyOpen);
-      document.body.classList.toggle('overflow-y-scroll', !anyOpen);
     }
 
     /**
      * =========================================================
-     * DEMO GAME SWITCHER
+     * GAME SWITCHER
      * =========================================================
      */
     const GAME_META = {
@@ -1889,7 +1815,6 @@
       const temp = currentOrder[index];
       currentOrder[index] = currentOrder[target];
       currentOrder[target] = temp;
-
       renderOrderBoard();
     }
 
@@ -1937,7 +1862,6 @@
         listEl.appendChild(row);
       });
 
-      // Update Guess Dots
       const remaining = Math.max(0, ORDER_MAX_GUESSES - orderHistory.length);
       const dotsEl = document.getElementById('order-guesses-dots');
       if (dotsEl) {
@@ -1952,7 +1876,6 @@
         dotsEl.innerHTML = `${dots.join('')} <span class="ml-1 text-xs font-mono text-inkMuted">(${remaining}/${ORDER_MAX_GUESSES})</span>`;
       }
 
-      // Update Attempt History
       const histBox = document.getElementById('order-history-box');
       const histList = document.getElementById('order-history-list');
       if (histBox && histList) {
@@ -1981,19 +1904,18 @@
         }
       }
 
-      // Update Submit Button
       const subBtn = document.getElementById('btn-order-submit');
       const subLbl = document.getElementById('btn-order-submit-label');
       if (subBtn && subLbl) {
         if (orderSolved) {
           subLbl.textContent = 'View Chronology ✓';
-          subBtn.className = 'w-full py-3 px-4 rounded-xl border-2 border-ink bg-emerald-500 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else if (orderFailedOut) {
           subLbl.textContent = 'Out of Guesses — View Answers';
-          subBtn.className = 'w-full py-3 px-4 rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-900 font-bold text-sm flex items-center justify-center transition-all';
+          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-rose-500 bg-rose-100 text-rose-900 font-bold text-sm flex items-center justify-center transition-all';
         } else {
           subLbl.textContent = 'Submit';
-          subBtn.className = 'w-full py-3 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
@@ -2199,48 +2121,6 @@
       }
     }
 
-    function checkSingleStairStep(idx) {
-      if (stairSolvedSteps[idx] || stairFailedOut) return;
-      const p = STAIR_PUZZLES[stairPuzzleIdx];
-      const step = p.steps[idx];
-      const guess = (stairInputs[idx] || '').trim().toUpperCase();
-
-      if (!guess) return;
-
-      if (guess === step.word) {
-        stairSolvedSteps[idx] = true;
-        stairWrongSteps[idx] = false;
-        stairInputs[idx] = step.word;
-        renderStaircase();
-
-        if (stairSolvedSteps.every(Boolean)) {
-          openStairEndModal(true);
-          return;
-        }
-
-        const nextUnsolved = stairSolvedSteps.findIndex((solved, i) => i > idx && !solved);
-        const fallbackUnsolved = stairSolvedSteps.findIndex((solved) => !solved);
-        const focusIdx = nextUnsolved !== -1 ? nextUnsolved : fallbackUnsolved;
-        if (focusIdx !== -1) {
-          const nextInp = document.getElementById(`stair-input-${focusIdx}`);
-          if (nextInp) nextInp.focus();
-        }
-      } else {
-        stairWrongSteps[idx] = true;
-        stairGuessesUsed++;
-        if (stairGuessesUsed >= STAIR_MAX_GUESSES) {
-          failOutStaircase();
-          return;
-        }
-        renderStaircase();
-        const inp = document.getElementById(`stair-input-${idx}`);
-        if (inp) {
-          inp.focus();
-          inp.select();
-        }
-      }
-    }
-
     function checkAllStairSteps() {
       const isComplete = stairSolvedSteps.every(Boolean) || stairFailedOut;
       if (isComplete) {
@@ -2317,7 +2197,6 @@
         const row = document.createElement('div');
         row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2.5 rounded-xl border-2 ${rowClass} transition-colors`;
 
-        // Left: Step Number + Clue
         const leftDiv = document.createElement('div');
         leftDiv.className = 'flex items-start sm:items-center gap-2.5 min-w-0 flex-1';
         leftDiv.innerHTML = `
@@ -2329,7 +2208,6 @@
           </span>
         `;
 
-        // Right: Solved Pill OR Interactive Input Box
         const rightDiv = document.createElement('div');
         rightDiv.className = 'flex items-center justify-end gap-2 shrink-0 pl-8 sm:pl-0';
 
@@ -2362,7 +2240,6 @@
         listEl.appendChild(row);
       });
 
-      // Update Guess Counter Dots
       const remaining = Math.max(0, STAIR_MAX_GUESSES - stairGuessesUsed);
       const dotsEl = document.getElementById('stair-guesses-dots');
       if (dotsEl) {
@@ -2377,7 +2254,6 @@
         dotsEl.innerHTML = `${dots.join('')} <span class="ml-1 text-xs font-mono text-inkMuted">(${remaining}/${STAIR_MAX_GUESSES})</span>`;
       }
 
-      // Update Submit Button when finished
       const isComplete = stairSolvedSteps.every(Boolean) || stairFailedOut;
       const submitBtn = document.getElementById('btn-stair-submit');
       const submitLbl = document.getElementById('btn-stair-submit-label');
@@ -2447,34 +2323,27 @@
         rows: [
           {
             items: ['Guitar', 'Puppet', 'Cheese'],
-            prefix: 'Things with',
             word: 'STRINGS',
             revealed: [1],
-            note: 'A guitar has 6 strings, a marionette puppet moves on strings, and string cheese peels into strands.'
+            note: 'A guitar is strummed on strings, a marionette puppet is controlled by strings, and mozzarella pulls into strings.'
           },
           {
             items: ['Clock', 'Golf Club', 'Mountain'],
-            prefix: 'Things with a',
             word: 'FACE',
-            // _ A _ _
             revealed: [1],
-            note: 'A clock face shows the time, a golf club face strikes the ball, and a mountain face is its steep side.'
+            note: 'A clock has a dial face, a golf club strikes the ball with its clubface, and climbers scale a mountain face.'
           },
           {
             items: ['Bicycle', 'Umbrella', 'Wagon'],
-            prefix: 'Things with',
             word: 'SPOKES',
-            // _ _ O _ _ _
             revealed: [2],
-            note: 'Bicycle wheels, collapsible umbrella canopies, and classic wooden wagon wheels are all supported by spokes.'
+            note: 'Bicycles, umbrellas, and wooden wagon wheels all rely on radiating spokes for support.'
           },
           {
             items: ['Needle', 'Potato', 'Hurricane'],
-            prefix: 'Things with an',
             word: 'EYE',
-            // _ Y _
             revealed: [1],
-            note: 'A sewing needle has an eye for thread, a potato sprouts from its eyes, and a hurricane has a calm central eye.'
+            note: 'Thread passes through the eye of a needle, sprouts grow from the eye of a potato, and calm sits in the eye of a hurricane.'
           }
         ]
       },
@@ -2484,31 +2353,27 @@
         rows: [
           {
             items: ['Bank', 'Bed', 'Mouth'],
-            prefix: 'Parts of a',
             word: 'RIVER',
             revealed: [2],
             note: 'Every river has banks along its sides, a riverbed underneath, and a mouth where it meets the sea.'
           },
           {
-            items: ['Hammer', 'Snail', 'Drum'],
-            prefix: 'Parts inside your',
-            word: 'EAR',
+            items: ['Guitar', 'Car', 'Airplane'],
+            word: 'BODY',
             revealed: [1],
-            note: 'The eardrum, hammer (malleus), and snail-shaped cochlea are all essential structures of the human ear.'
+            note: 'An acoustic guitar has a hollow resonant body, while a car and an airplane have an outer body frame.'
           },
           {
             items: ['Tree', 'Elephant', 'Car'],
-            prefix: 'Things with a',
             word: 'TRUNK',
             revealed: [2],
             note: 'A tree has a wooden trunk, an elephant has a prehensile trunk, and a car has a rear storage trunk.'
           },
           {
-            items: ['Saw', 'Tooth', 'Crown'],
-            prefix: 'Things with',
+            items: ['Saw', 'Comb', 'Zipper'],
             word: 'TEETH',
             revealed: [2],
-            note: 'A saw blade has cutting teeth, a human tooth is one, and a gear or crown-like cog wheel has interlocking teeth.'
+            note: 'A saw blade has cutting teeth, a comb has closely spaced teeth, and a zipper interlocks metal or plastic teeth.'
           }
         ]
       },
@@ -2518,28 +2383,24 @@
         rows: [
           {
             items: ['Boxing Match', 'Tree Stump', 'Saturn'],
-            prefix: 'Things known for',
             word: 'RINGS',
             revealed: [2],
             note: 'Boxers fight in a ring, tree stumps show age rings, and Saturn is famous for its icy planetary rings.'
           },
           {
             items: ['Comet', 'Coin', 'Tuxedo'],
-            prefix: 'Things with a',
             word: 'TAIL',
             revealed: [2],
             note: 'A comet trails a glowing tail, flipping a coin gives heads or tails, and a tuxedo coat features tails.'
           },
           {
             items: ['Piano', 'Map', 'Florida'],
-            prefix: 'Things with',
             word: 'KEYS',
             revealed: [2],
             note: 'A piano has 88 keys, a map has a legend key, and Florida ends in the Florida Keys.'
           },
           {
             items: ['Clock', 'Poker Player', 'Farm'],
-            prefix: 'Things with',
             word: 'HANDS',
             revealed: [2],
             note: 'A clock tells time with hands, a poker player is dealt hands, and a farm employs ranch or farm hands.'
@@ -2549,8 +2410,8 @@
     ];
 
     let triPuzzleIdx = 0;
-    let triSlots = []; // Array of { rowIdx, charIdx, expected, filled, bankId }
-    let triBank = [];  // Array of { id, letter, used }
+    let triSlots = [];
+    let triBank = [];
     let triActiveSlotIdx = 0;
     let triSolvedRows = [false, false, false, false];
     let triWrongRows = [false, false, false, false];
@@ -2641,7 +2502,6 @@
       const slot = triSlots[slotIdx];
       if (!slot || triSolvedRows[slot.rowIdx]) return;
 
-      // If tapping an already-filled slot, return its tile to the tally and focus it
       if (slot.filled && slot.bankId !== null) {
         const tile = triBank.find((t) => t.id === slot.bankId);
         if (tile) tile.used = false;
@@ -2673,7 +2533,6 @@
         targetSlot = triSlots[targetIdx];
       }
 
-      // Return existing tile in that slot back to the tally first
       if (targetSlot.filled && targetSlot.bankId !== null) {
         const prevTile = triBank.find((t) => t.id === targetSlot.bankId);
         if (prevTile) prevTile.used = false;
@@ -2685,7 +2544,6 @@
       triWrongRows[targetSlot.rowIdx] = false;
       triActiveSlotIdx = targetIdx;
 
-      // Advance focus to next empty unsolved slot
       const nextEmptyAfter = triSlots.findIndex(
         (s, idx) => idx > targetIdx && !triSolvedRows[s.rowIdx] && !s.filled
       );
@@ -2864,7 +2722,6 @@
         const card = document.createElement('div');
         card.className = `p-3 sm:p-3.5 rounded-xl border-2 ${cardClass} transition-colors space-y-2.5`;
 
-        // Top: Row Number + 3 Item Pills + Per-Row Clear Button
         const itemsHtml = row.items
           .map(
             (item) =>
@@ -2884,82 +2741,83 @@
 
         topBar.appendChild(leftTop);
 
-        if (!isSolvedRow && !triCompleted && !triFailedOut) {
-          const rowClearBtn = document.createElement('button');
-          rowClearBtn.type = 'button';
-          rowClearBtn.onclick = () => clearTribondRow(rIdx);
-          rowClearBtn.className = 'shrink-0 px-2 py-1 rounded-lg border border-ink bg-white hover:bg-paperDark text-[11px] font-bold text-ink transition-colors';
-          rowClearBtn.textContent = 'Clear';
-          topBar.appendChild(rowClearBtn);
-        }
-
-        // Bottom: Letter Tiles (Revealed + Interactive Blanks)
         const bottomBar = document.createElement('div');
-        bottomBar.className = 'flex flex-wrap items-center justify-end gap-2 pt-1.5 border-t border-rule/70';
+        bottomBar.className = 'flex items-center justify-between gap-2 pt-2 border-t border-rule/70';
 
         const tilesWrap = document.createElement('div');
         tilesWrap.className = 'flex items-center gap-1';
 
         for (let cIdx = 0; cIdx < row.word.length; cIdx++) {
-          const isGiven = row.revealed.includes(cIdx);
-          if (isGiven) {
-            const givenTile = document.createElement('span');
-            givenTile.className = 'w-7 h-8 sm:w-8 sm:h-9 rounded-lg border border-rule bg-paperDark text-ink font-mono text-xs sm:text-sm font-extrabold flex items-center justify-center select-none';
-            givenTile.textContent = row.word[cIdx];
-            tilesWrap.appendChild(givenTile);
+          const ch = row.word[cIdx];
+          const isAnchor = row.revealed.includes(cIdx);
+
+          if (isAnchor) {
+            const tile = document.createElement('span');
+            tile.className =
+              'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-ink bg-ink text-paper font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 select-none';
+            tile.textContent = ch;
+            tilesWrap.appendChild(tile);
+          } else if (isSolvedRow) {
+            const tile = document.createElement('span');
+            tile.className =
+              'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-emerald-700 bg-white text-emerald-900 font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 select-none';
+            tile.textContent = ch;
+            tilesWrap.appendChild(tile);
+          } else if (isRevealedFail) {
+            const tile = document.createElement('span');
+            tile.className =
+              'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-amber-600 bg-amber-100 text-amber-950 font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 select-none';
+            tile.textContent = ch;
+            tilesWrap.appendChild(tile);
           } else {
             const slotIdx = triSlots.findIndex((s) => s.rowIdx === rIdx && s.charIdx === cIdx);
             const slot = triSlots[slotIdx];
-            const isActive = !triCompleted && !triFailedOut && !isSolvedRow && slotIdx === triActiveSlotIdx;
+            const isActive = slotIdx === triActiveSlotIdx;
 
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.onclick = () => selectTriSlot(slotIdx);
+            btn.setAttribute('aria-label', `Row ${rIdx + 1}, letter ${cIdx + 1}`);
+            btn.className = isActive
+              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-emerald-600 ring-2 ring-emerald-500/40 bg-amber-50 text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all'
+              : slot && slot.filled
+              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-ink bg-white hover:bg-paperDark text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all'
+              : 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-dashed border-ink/60 bg-white hover:border-ink text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all';
+            btn.textContent = slot && slot.filled ? slot.filled : '';
 
-            if (isSolvedRow) {
-              btn.className = 'w-7 h-8 sm:w-8 sm:h-9 rounded-lg border-2 border-emerald-700 bg-emerald-400 text-ink font-mono text-xs sm:text-sm font-extrabold flex items-center justify-center';
-              btn.textContent = slot.expected;
-            } else if (isRevealedFail) {
-              btn.className = 'w-7 h-8 sm:w-8 sm:h-9 rounded-lg border-2 border-amber-600 bg-amber-200 text-ink font-mono text-xs sm:text-sm font-extrabold flex items-center justify-center';
-              btn.textContent = slot.expected;
-            } else {
-              btn.className = `w-7 h-8 sm:w-8 sm:h-9 rounded-lg border-2 ${
-                isActive
-                  ? 'border-emerald-600 ring-2 ring-emerald-400 bg-white'
-                  : slot.filled
-                  ? 'border-ink bg-white'
-                  : 'border-dashed border-ink/60 bg-white/80 hover:bg-white'
-              } text-ink font-mono text-xs sm:text-sm font-extrabold flex items-center justify-center transition-all`;
-              btn.textContent = slot.filled || '';
+            btn.addEventListener('click', () => selectTriSlot(slotIdx));
+            btn.addEventListener('dragover', (e) => {
+              e.preventDefault();
+              if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+            });
+            btn.addEventListener('drop', (e) => {
+              e.preventDefault();
+              const dropped =
+                (e.dataTransfer && e.dataTransfer.getData('text/plain')) || triDraggedLetter;
+              if (dropped) {
+                placeTriLetterAtSlot(dropped, slotIdx);
+              }
+            });
 
-              btn.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                btn.classList.add('ring-2', 'ring-sky-500', 'bg-sky-50');
-              });
-              btn.addEventListener('dragleave', () => {
-                btn.classList.remove('ring-2', 'ring-sky-500', 'bg-sky-50');
-              });
-              btn.addEventListener('drop', (e) => {
-                e.preventDefault();
-                btn.classList.remove('ring-2', 'ring-sky-500', 'bg-sky-50');
-                const droppedLetter = (e.dataTransfer?.getData('text/plain') || triDraggedLetter || '').trim();
-                if (droppedLetter) {
-                  placeTriLetterAtSlot(droppedLetter, slotIdx);
-                }
-              });
-            }
             tilesWrap.appendChild(btn);
           }
         }
 
         bottomBar.appendChild(tilesWrap);
 
+        if (!isSolvedRow && !triCompleted && !triFailedOut) {
+          const rowClearBtn = document.createElement('button');
+          rowClearBtn.type = 'button';
+          rowClearBtn.onclick = () => clearTribondRow(rIdx);
+          rowClearBtn.className = 'shrink-0 px-2.5 py-1.5 rounded-lg border border-ink bg-white hover:bg-paperDark text-[11px] font-bold text-ink transition-colors';
+          rowClearBtn.textContent = 'Clear';
+          bottomBar.appendChild(rowClearBtn);
+        }
+
         card.appendChild(topBar);
         card.appendChild(bottomBar);
         listEl.appendChild(card);
       });
 
-      // Render Letter Tally Card Container
       const tallyTray = document.getElementById('tri-tally-tray');
       const tallyGrid = document.getElementById('tri-tally-grid');
       const tallyRemainingEl = document.getElementById('tri-tally-remaining');
@@ -2998,8 +2856,8 @@
           chip.disabled = depleted;
           chip.draggable = !depleted;
           chip.className = depleted
-            ? 'relative w-11 h-11 shrink-0 rounded-xl border border-rule bg-paper/60 text-inkMuted/45 font-mono text-sm font-extrabold flex items-center justify-center cursor-not-allowed select-none'
-            : 'relative w-11 h-11 shrink-0 rounded-xl border-2 border-ink bg-paper hover:bg-amber-50 active:translate-y-0.5 text-ink font-mono text-sm font-extrabold flex items-center justify-center shadow-2xs cursor-grab active:cursor-grabbing select-none transition-all';
+            ? 'relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl border border-rule bg-paper/60 text-inkMuted/45 font-mono text-sm font-extrabold flex items-center justify-center cursor-not-allowed select-none'
+            : 'relative w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl border-2 border-ink bg-paper hover:bg-amber-50 active:translate-y-0.5 text-ink font-mono text-sm font-extrabold flex items-center justify-center shadow-2xs cursor-grab active:cursor-grabbing select-none transition-all';
 
           chip.innerHTML = `
             <span>${letter}</span>
@@ -3026,7 +2884,6 @@
         });
       }
 
-      // Update Guess Dots
       const remaining = Math.max(0, TRI_MAX_GUESSES - triGuessesUsed);
       const dotsEl = document.getElementById('tri-guesses-dots');
       if (dotsEl) {
@@ -3041,16 +2898,15 @@
         dotsEl.innerHTML = `${dots.join('')} <span class="ml-1 text-xs font-mono text-inkMuted">(${remaining}/${TRI_MAX_GUESSES})</span>`;
       }
 
-      // Update Submit Button
       const subBtn = document.getElementById('btn-tri-submit');
       const subLbl = document.getElementById('btn-tri-submit-label');
       if (subBtn && subLbl) {
         if (triCompleted || triFailedOut) {
           subLbl.textContent = 'View Answers';
-          subBtn.className = 'w-full py-3 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-white hover:bg-paperDark text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         } else {
           subLbl.textContent = 'Submit';
-          subBtn.className = 'w-full py-3 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
+          subBtn.className = 'w-full py-2.5 px-4 rounded-xl border-2 border-ink bg-emerald-500 hover:bg-emerald-600 text-ink font-bold text-sm flex items-center justify-center shadow-tile transition-all';
         }
       }
     }
