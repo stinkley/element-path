@@ -1614,7 +1614,7 @@
             : 'bg-paper text-ink';
 
           const cardBorder = isActiveHighlight
-            ? 'border-sky-600 ring-2 ring-sky-400/50'
+            ? 'border-sky-600 ring-2 ring-inset ring-sky-400/60'
             : isFailed
             ? 'border-rose-500 bg-rose-50/70'
             : 'border-ink bg-white';
@@ -2533,7 +2533,7 @@
           input.value = stairInputs[idx] || '';
           input.placeholder = '•'.repeat(len);
           input.setAttribute('aria-label', `Step ${len} answer`);
-          input.className = `w-36 sm:w-40 px-2.5 py-1.5 rounded-lg border-2 ${isWrongStep ? 'border-red-600 bg-white text-red-950' : 'border-ink bg-white text-ink'} font-mono text-base sm:text-sm font-bold uppercase tracking-wider text-right focus:outline-none focus:ring-2 focus:ring-emerald-500`;
+          input.className = `w-36 sm:w-40 px-2.5 py-1.5 rounded-lg border-2 ${isWrongStep ? 'border-red-600 bg-white text-red-950' : 'border-ink bg-white text-ink'} font-mono text-base sm:text-sm font-bold uppercase tracking-wider text-right focus:outline-none focus:ring-2 focus:ring-sky-500`;
           input.addEventListener('input', (e) => handleStairInput(idx, e.target.value));
           input.addEventListener('keydown', (e) => handleStairKeydown(e, idx));
           rightDiv.appendChild(input);
@@ -3023,7 +3023,7 @@
         bottomBar.className = 'flex items-center justify-between gap-2 pt-2 border-t border-rule/70';
 
         const tilesWrap = document.createElement('div');
-        tilesWrap.className = 'flex items-center gap-1 overflow-x-auto';
+        tilesWrap.className = 'flex items-center gap-1.5 overflow-x-auto p-0.5';
 
         for (let cIdx = 0; cIdx < row.word.length; cIdx++) {
           const ch = row.word[cIdx];
@@ -3056,7 +3056,7 @@
             btn.type = 'button';
             btn.setAttribute('aria-label', `Row ${rIdx + 1}, letter ${cIdx + 1}`);
             btn.className = isActive
-              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-emerald-600 ring-2 ring-emerald-500/40 bg-amber-50 text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation'
+              ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-sky-600 ring-2 ring-inset ring-sky-500/50 bg-sky-50 text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation'
               : slot && slot.filled
               ? 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-ink bg-white active:bg-paperDark text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation'
               : 'w-8 h-9 sm:w-9 sm:h-10 rounded-lg border-2 border-dashed border-ink/60 bg-white active:border-ink text-ink font-mono text-sm sm:text-base font-extrabold flex items-center justify-center shrink-0 transition-all touch-manipulation';
