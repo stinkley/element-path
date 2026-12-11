@@ -2503,7 +2503,7 @@
           input.value = stairInputs[idx] || '';
           input.placeholder = '•'.repeat(len);
           input.setAttribute('aria-label', `Step ${len} answer`);
-          input.className = `w-36 sm:w-40 px-2.5 py-1.5 rounded-lg border-2 ${isWrongStep ? 'border-red-600 bg-white text-red-950' : 'border-ink bg-white text-ink'} font-mono text-xs sm:text-sm font-bold uppercase tracking-wider text-right focus:outline-none focus:ring-2 focus:ring-emerald-500`;
+          input.className = `w-36 sm:w-40 px-2.5 py-1.5 rounded-lg border-2 ${isWrongStep ? 'border-red-600 bg-white text-red-950' : 'border-ink bg-white text-ink'} font-mono text-base sm:text-sm font-bold uppercase tracking-wider text-right focus:outline-none focus:ring-2 focus:ring-emerald-500`;
           input.addEventListener('input', (e) => handleStairInput(idx, e.target.value));
           input.addEventListener('keydown', (e) => handleStairKeydown(e, idx));
           rightDiv.appendChild(input);
