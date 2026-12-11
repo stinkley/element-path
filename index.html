@@ -201,14 +201,24 @@
     </header>
 
     <!-- Scrollable Middle Workspace: Element Path -->
-    <main id="game-view-element-path" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
-      <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-3.5 sm:pt-7 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+    <main id="game-view-element-path" class="flex-1 min-h-0 flex flex-col overflow-hidden sm:block sm:overflow-y-auto sm:overscroll-contain">
+      <div class="max-w-5xl w-full mx-auto px-3 sm:px-4 pt-3 sm:pt-7 pb-3 sm:pb-6 flex-1 min-h-0 flex flex-col sm:flex-none gap-3.5 sm:gap-6 items-center">
 
-        <!-- Left Column: Clues & Quotas -->
-        <section class="lg:col-span-5 space-y-4">
+        <!-- Interactive Grid Board (Top on Mobile & Desktop) -->
+        <section class="shrink-0 w-full flex flex-col items-center">
+          <div class="w-full max-w-[330px] sm:max-w-[400px] bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card select-none">
+            <div class="relative">
+              <div id="board-rows" class="space-y-1.5 sm:space-y-2"></div>
+              <svg id="path-svg" viewBox="0 0 500 500" class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none"></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clues & Quotas (Scrollable Beneath Board on Mobile; Below Board on Desktop) -->
+        <section class="flex-1 min-h-0 w-full max-w-[540px] flex flex-col sm:block sm:overflow-visible space-y-4">
           <!-- Quota Section -->
-          <div class="bg-transparent border-0 p-0 shadow-none">
-            <div class="sm:border-b sm:border-rule pb-2 mb-3 sm:mb-2.5 flex items-center justify-between gap-2">
+          <div class="flex-1 min-h-0 flex flex-col sm:block bg-white/75 border-2 border-rule rounded-2xl p-3 sm:bg-transparent sm:border-0 sm:rounded-none sm:p-0 shadow-none">
+            <div class="sm:border-b sm:border-rule pb-2 mb-2.5 shrink-0 flex items-center justify-between gap-2">
               <div class="hidden sm:block">
                 <h2 class="font-serif text-base sm:text-lg font-bold leading-tight">Clues</h2>
                 <p class="text-[11px] sm:text-xs text-inkMuted">Tap any category clue to highlight it on the grid.</p>
@@ -216,27 +226,19 @@
               <span id="line-budget-badge" class="hidden sm:inline-block shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-ink text-paper font-bold">5 Lines Total</span>
             </div>
 
-            <!-- Category Clues (1 Avoid + 2 Include Counts — Tappable to Highlight) -->
-            <div id="quota-list" class="space-y-1.5 sm:space-y-2"></div>
+            <div class="flex-1 min-h-0 overflow-y-auto overscroll-contain pr-0.5 sm:overflow-visible sm:pr-0">
+              <!-- Category Clues (1 Avoid + 2 Include Counts — Tappable to Highlight) -->
+              <div id="quota-list" class="space-y-1.5 sm:space-y-2"></div>
 
-            <!-- Element Riddles / Required Waypoint Clues (2 Knowledge Clues) -->
-            <div id="element-clues-box" class="hidden mt-2.5 sm:pt-2.5 sm:border-t sm:border-dashed sm:border-rule">
-              <div id="element-clues-list" class="space-y-1.5"></div>
-            </div>
+              <!-- Element Riddles / Required Waypoint Clues (2 Knowledge Clues) -->
+              <div id="element-clues-box" class="hidden mt-2.5 sm:pt-2.5 sm:border-t sm:border-dashed sm:border-rule">
+                <div id="element-clues-list" class="space-y-1.5"></div>
+              </div>
 
-            <!-- Non-Clue Check Error Notice (Bottom of Clue Box) -->
-            <div id="clue-error-notice" class="hidden mt-2.5 pt-2 border-t border-rose-200">
-              <div id="clue-error-text" class="px-3 py-2 rounded-xl border border-rose-500 bg-rose-50 text-xs font-medium text-rose-950 leading-snug"></div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Right Column: Interactive Grid Board -->
-        <section class="lg:col-span-7 flex flex-col items-center">
-          <div class="w-full max-w-[400px] bg-transparent sm:bg-white border-0 sm:border-2 sm:border-ink rounded-none sm:rounded-2xl p-0 sm:p-4 shadow-none sm:shadow-card select-none">
-            <div class="relative">
-              <div id="board-rows" class="space-y-1.5 sm:space-y-2"></div>
-              <svg id="path-svg" viewBox="0 0 500 500" class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="none"></svg>
+              <!-- Non-Clue Check Error Notice (Bottom of Clue Box) -->
+              <div id="clue-error-notice" class="hidden mt-2.5 pt-2 border-t border-rose-200">
+                <div id="clue-error-text" class="px-3 py-2 rounded-xl border border-rose-500 bg-rose-50 text-xs font-medium text-rose-950 leading-snug"></div>
+              </div>
             </div>
           </div>
         </section>
